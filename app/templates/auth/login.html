@@ -1,0 +1,59 @@
+{% extends "base.html" %}
+
+{% block title %}Sign In | Gravity Store{% endblock %}
+
+{% block content %}
+<section class="py-5" style="background: linear-gradient(135deg, #f8fafc 0%, #eff6ff 100%); min-height: 80vh; display: flex; align-items: center;">
+    <div class="container">
+        <div class="row justify-content-center">
+            <div class="col-md-5 col-lg-4">
+                <div class="card border-0 shadow-lg rounded-4 p-4 p-md-5 bg-white">
+                    <div class="text-center mb-5">
+                        <div class="mb-3">
+                            <i class="fa-solid fa-circle-user fa-3x text-primary" style="color: var(--primary-blue) !important;"></i>
+                        </div>
+                        <h2 class="fw-bold mb-1">Welcome Back</h2>
+                        <p class="text-muted small">Sign in to continue to Gravity Store</p>
+                    </div>
+                    
+                    <form method="POST">
+                        <div class="mb-3">
+                            <label class="form-label small text-uppercase fw-bold">Email Address</label>
+                            <div class="input-group">
+                                <span class="input-group-text bg-light border-end-0 text-muted"><i class="fa-solid fa-envelope"></i></span>
+                                <input type="email" name="email" class="form-control border-start-0 ps-0" placeholder="name@example.com" required>
+                            </div>
+                        </div>
+                        <div class="mb-4">
+                            <div class="d-flex justify-content-between">
+                                <label class="form-label small text-uppercase fw-bold">Password</label>
+                                <a href="#" class="small text-decoration-none" style="color: var(--primary-blue);">Forgot password?</a>
+                            </div>
+                            <div class="input-group">
+                                <span class="input-group-text bg-light border-end-0 text-muted"><i class="fa-solid fa-lock"></i></span>
+                                <input type="password" name="password" class="form-control border-start-0 ps-0" placeholder="••••••••" required>
+                            </div>
+                        </div>
+                        <div class="mb-4 form-check d-flex align-items-center">
+                            <input type="checkbox" name="remember" class="form-check-input me-2" id="remember">
+                            <label class="form-check-label text-muted small mt-1" for="remember">Keep me signed in</label>
+                        </div>
+                        <button type="submit" class="btn btn-premium w-100 py-3 fw-bold text-uppercase ls-wide">Sign In</button>
+                    </form>
+
+                    <div class="text-center mt-5">
+                        <p class="text-muted small">New to our platform? <a href="{{ url_for('auth.signup') }}" class="fw-bold text-decoration-none" style="color: var(--primary-blue);">Create an account</a></p>
+                    </div>
+                </div>
+                
+                <div class="text-center mt-4">
+                    <p class="text-muted" style="font-size: 0.8rem;">
+                        <i class="fa-solid fa-shield-halved me-1"></i> 100% Secure Transaction
+                    </p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}
+

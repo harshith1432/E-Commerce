@@ -1,0 +1,117 @@
+{% extends "base.html" %}
+
+{% block title %}Manage Inventory | Gravity Store{% endblock %}
+
+{% block content %}
+<div class="container-fluid bg-light min-vh-100">
+    <div class="row">
+        <!-- Sidebar -->
+        <div class="col-md-2 p-0 admin-sidebar d-none d-md-block shadow-sm">
+            <div class="px-4 mb-4">
+                <h5 class="small text-uppercase fw-bold text-muted ls-widest">Management</h5>
+            </div>
+            <nav class="nav flex-column">
+                <a href="{{ url_for('admin.dashboard') }}" class="sidebar-link">
+                    <i class="fa-solid fa-chart-pie"></i> Overview
+                </a>
+                <a href="{{ url_for('admin.manage_products') }}" class="sidebar-link active">
+                    <i class="fa-solid fa-boxes-packing"></i> Products
+                </a>
+                <a href="{{ url_for('admin.manage_orders') }}" class="sidebar-link">
+                    <i class="fa-solid fa-file-invoice-dollar"></i> Orders
+                </a>
+                <a href="{{ url_for('admin.manage_users') }}" class="sidebar-link">
+                    <i class="fa-solid fa-user-gear"></i> Users
+                </a>
+                <a href="{{ url_for('admin.messages') }}" class="sidebar-link">
+                    <i class="fa-solid fa-envelope"></i> Support Messages
+                </a>
+            </nav>
+        </div>
+
+        <div class="col-md-10 py-5 px-lg-5">
+            <div class="mb-5 d-flex justify-content-between align-items-center">
+                <div>
+                    <h1 class="h2 fw-bold mb-0" style="color: var(--primary-blue);">Inventory Management</h1>
+                    <p class="text-muted mb-0">Total of {{ products|length }} products in your catalog.</p>
+                </div>
+                <div class="d-flex gap-2">
+                    <button class="btn btn-white border shadow-sm rounded-pill px-3">
+                        <i class="fa-solid fa-filter me-2"></i> Filter
+                    </button>
+                    <a href="{{ url_for('admin.add_product') }}" class="btn btn-premium rounded-pill px-4">
+                        <i class="fa-solid fa-plus me-2"></i> Add New Product
+                    </a>
+                </div>
+            </div>
+
+            <div class="card border-0 shadow-sm rounded-4 overflow-hidden bg-white">
+                <div class="table-responsive">
+                    <table class="table table-hover align-middle mb-0 glass-table">
+                        <thead>
+                            <tr>
+                                <th class="ps-4">Product</th>
+                                <th>Category</th>
+                                <th>Price</th>
+                                <th>Inventory</th>
+                                <th>Status</th>
+                                <th class="text-end pe-4">Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for product in products %}
+                            <tr>
+                                <td class="ps-4 py-3">
+                                    <div class="d-flex align-items-center gap-3">
+                                        <div class="rounded-3 overflow-hidden border bg-light shadow-sm" style="width: 50px; height: 50px; flex-shrink: 0;">
+                                            {% if product.image %}
+                                                <img src="{{ url_for('static', filename='uploads/' + product.image) }}" class="w-100 h-100 object-fit-cover" alt="">
+                                            {% else %}
+                                                <img src="https://via.placeholder.com/50" class="w-100 h-100" alt="">
+                                            {% endif %}
+                                        </div>
+                                        <div>
+                                            <div class="fw-bold text-dark">{{ product.name }}</div>
+                                            <div class="small text-muted">ID: #{{ product.id }}</div>
+                                        </div>
+                                    </div>
+                                </td>
+                                <td>
+                                    <span class="badge bg-light text-muted border px-2 py-1">{{ product.category or 'Uncategorized' }}</span>
+                                </td>
+                                <td class="fw-bold" style="color: var(--primary-blue);">₹{{ "{:,.2f}".format(product.price) }}</td>
+                                <td>
+                                    <div class="d-flex align-items-center gap-2">
+                                        <div class="progress flex-grow-1" style="height: 6px; min-width: 50px;">
+                                            <div class="progress-bar {% if product.stock < 10 %}bg-danger{% else %}bg-primary{% endif %}" style="width: {{ [product.stock, 100]|min }}%"></div>
+                                        </div>
+                                        <span class="small fw-bold">{{ product.stock }}</span>
+                                    </div>
+                                </td>
+                                <td>
+                                    {% if product.stock > 0 %}
+                                        <span class="badge bg-success-subtle text-success px-2 py-1 rounded-pill small">Available</span>
+                                    {% else %}
+                                        <span class="badge bg-danger-subtle text-danger px-2 py-1 rounded-pill small">Out of Stock</span>
+                                    {% endif %}
+                                </td>
+                                <td class="text-end pe-4">
+                                    <div class="d-flex justify-content-end gap-2">
+                                        <a href="{{ url_for('admin.edit_product', id=product.id) }}" class="btn btn-white btn-sm border shadow-sm rounded-circle p-2" title="Edit">
+                                            <i class="fa-solid fa-pen text-primary"></i>
+                                        </a>
+                                        <a href="{{ url_for('admin.delete_product', id=product.id) }}" class="btn btn-white btn-sm border shadow-sm rounded-circle p-2" title="Delete" onclick="return confirm('Archive this product?')">
+                                            <i class="fa-solid fa-trash-can text-danger"></i>
+                                        </a>
+                                    </div>
+                                </td>
+                            </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

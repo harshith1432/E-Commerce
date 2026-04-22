@@ -1,0 +1,192 @@
+{% extends "base.html" %}
+
+{% block title %}Shop Premium Gadgets | Gravity Store{% endblock %}
+
+{% block content %}
+<!-- Hero Section -->
+<section class="hero-section position-relative overflow-hidden py-5" style="background: linear-gradient(135deg, #f8fafc 0%, #e2e8f0 100%); min-height: 600px; display: flex; align-items: center;">
+    <div class="container position-relative" style="z-index: 2;">
+        <div class="row align-items-center">
+            <div class="col-lg-6 mb-5 mb-lg-0 text-center text-lg-start">
+                <span class="badge bg-primary px-3 py-2 rounded-pill mb-3 text-uppercase ls-widest" style="background-color: var(--primary-blue) !important;">New Collection 2026</span>
+                <h1 class="display-3 fw-bold mb-4" style="color: var(--primary-blue); line-height: 1.1;">
+                    Next-Gen Tech <br><span class="text-gradient">For Your Lifestyle</span>
+                </h1>
+                <p class="lead text-muted mb-5 pe-lg-5">Experience the perfect blend of minimalist design and high-performance technology. Curated precisely for the modern professional.</p>
+                <div class="d-flex flex-column flex-sm-row justify-content-center justify-content-lg-start gap-3">
+                    <a href="{{ url_for('customer.shop') }}" class="btn btn-premium px-5 py-3 fw-bold shadow-lg">
+                        Explore Collection <i class="fa-solid fa-arrow-right ms-2"></i>
+                    </a>
+                    <a href="#featured" class="btn btn-outline-premium px-5 py-3 fw-bold border-2 shadow-sm">
+                        View Featured
+                    </a>
+                </div>
+                
+                <div class="mt-5 d-flex align-items-center justify-content-center justify-content-lg-start gap-4 text-muted small">
+                    <div><i class="fa-solid fa-circle-check text-success me-2"></i> Trusted by 10k+ users</div>
+                    <div><i class="fa-solid fa-star text-warning me-2"></i> 4.9/5 Rating</div>
+                </div>
+            </div>
+            <div class="col-lg-6">
+                <div class="position-relative">
+                    <div class="image-blob-bg"></div>
+                    <img src="{{ url_for('static', filename='img/hero.png') }}" alt="Premium Gadget" class="img-fluid rounded-4 shadow-2xl position-relative floating-anim" style="z-index: 1;">
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Trust Bar -->
+<div class="bg-white py-4 border-bottom shadow-sm">
+    <div class="container">
+        <div class="row text-center g-4">
+            <div class="col-6 col-md-3">
+                <div class="d-flex align-items-center justify-content-center gap-3">
+                    <div class="icon-box-sm bg-light rounded-circle p-2 text-primary">
+                        <i class="fa-solid fa-truck-fast"></i>
+                    </div>
+                    <div class="text-start">
+                        <h6 class="mb-0 fw-bold small">Fast Shipping</h6>
+                        <span class="text-muted" style="font-size: 0.7rem;">Worldwide delivery</span>
+                    </div>
+                </div>
+            </div>
+            <div class="col-6 col-md-3">
+                <div class="d-flex align-items-center justify-content-center gap-3">
+                    <div class="icon-box-sm bg-light rounded-circle p-2 text-primary">
+                        <i class="fa-solid fa-shield-check"></i>
+                    </div>
+                    <div class="text-start">
+                        <h6 class="mb-0 fw-bold small">Secure Payment</h6>
+                        <span class="text-muted" style="font-size: 0.7rem;">100% Protected</span>
+                    </div>
+                </div>
+            </div>
+            <div class="col-6 col-md-3">
+                <div class="d-flex align-items-center justify-content-center gap-3">
+                    <div class="icon-box-sm bg-light rounded-circle p-2 text-primary">
+                        <i class="fa-solid fa-headset"></i>
+                    </div>
+                    <div class="text-start">
+                        <h6 class="mb-0 fw-bold small">24/7 Support</h6>
+                        <span class="text-muted" style="font-size: 0.7rem;">Dedicated help</span>
+                    </div>
+                </div>
+            </div>
+            <div class="col-6 col-md-3">
+                <div class="d-flex align-items-center justify-content-center gap-3">
+                    <div class="icon-box-sm bg-light rounded-circle p-2 text-primary">
+                        <i class="fa-solid fa-arrows-rotate"></i>
+                    </div>
+                    <div class="text-start">
+                        <h6 class="mb-0 fw-bold small">30-Day Returns</h6>
+                        <span class="text-muted" style="font-size: 0.7rem;">Easy returns</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Featured Products -->
+<section id="featured" class="py-5 bg-light">
+    <div class="container">
+        <div class="text-center mb-5">
+            <h6 class="text-uppercase fw-bold ls-widest mb-2" style="color: var(--action-orange);">Curated Selection</h6>
+            <h2 class="display-5 fw-bold" style="color: var(--primary-blue);">Featured Products</h2>
+            <div class="mx-auto mt-3" style="width: 80px; height: 4px; background: var(--action-orange); border-radius: 2px;"></div>
+        </div>
+
+        <div class="row g-4">
+            {% for product in featured_products %}
+            <div class="col-sm-6 col-md-4 col-lg-3">
+                <div class="card h-100 border-0 shadow-sm rounded-4 overflow-hidden product-card-v2">
+                    <div class="position-relative overflow-hidden group">
+                        <div class="product-badge top-0 start-0 m-3 px-2 py-1 bg-white text-dark small fw-bold rounded shadow-sm">
+                            New Arrival
+                        </div>
+                        <a href="{{ url_for('customer.product_detail', id=product.id) }}">
+                            {% if product.image %}
+                                <img src="{{ url_for('static', filename='uploads/' + product.image) }}" class="card-img-top p-4 img-zoom" alt="{{ product.name }}" style="height: 250px; object-fit: contain;">
+                            {% else %}
+                                <img src="https://via.placeholder.com/300x400" class="card-img-top p-4 img-zoom" alt="Placeholder" style="height: 250px; object-fit: contain;">
+                            {% endif %}
+                        </a>
+                        <div class="product-action-btns">
+                            <a href="{{ url_for('customer.add_to_cart', id=product.id) }}" class="btn btn-white shadow-sm rounded-circle p-2 mb-2" data-bs-toggle="tooltip" title="Add to Cart">
+                                <i class="fa-solid fa-cart-plus text-primary"></i>
+                            </a>
+                            <button class="btn btn-white shadow-sm rounded-circle p-2" data-bs-toggle="tooltip" title="Add to Wishlist">
+                                <i class="fa-regular fa-heart text-danger"></i>
+                            </button>
+                        </div>
+                    </div>
+                    <div class="card-body p-4">
+                        <div class="mb-1 text-muted small text-uppercase fw-bold">{{ product.category or 'Electronics' }}</div>
+                        <h5 class="card-title fw-bold mb-2">
+                            <a href="{{ url_for('customer.product_detail', id=product.id) }}" class="text-decoration-none text-dark hover-blue">{{ product.name }}</a>
+                        </h5>
+                        <div class="d-flex justify-content-between align-items-center mt-3">
+                            <span class="fs-4 fw-bold" style="color: var(--primary-blue);">₹{{ "{:,.2f}".format(product.price) }}</span>
+                            <div class="text-warning small">
+                                <i class="fa-solid fa-star"></i>
+                                <i class="fa-solid fa-star"></i>
+                                <i class="fa-solid fa-star"></i>
+                                <i class="fa-solid fa-star"></i>
+                                <i class="fa-solid fa-star-half-stroke"></i>
+                            </div>
+                        </div>
+                        <div class="mt-4">
+                            <a href="{{ url_for('customer.add_to_cart', id=product.id) }}" class="btn btn-premium w-100 py-2 fw-bold">
+                                Quick Buy
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            {% endfor %}
+            
+            {% if not featured_products %}
+            <div class="col-12 text-center py-5">
+                <div class="bg-white p-5 rounded-4 shadow-sm border">
+                    <i class="fa-solid fa-box-open fa-3x text-muted mb-3"></i>
+                    <p class="text-muted lead">Stay tuned! Our curated collection is launching soon.</p>
+                    <a href="{{ url_for('customer.shop') }}" class="btn btn-outline-primary mt-3">Contact us for availability</a>
+                </div>
+            </div>
+            {% endif %}
+        </div>
+        
+        <div class="text-center mt-5">
+            <a href="{{ url_for('customer.shop') }}" class="btn btn-outline-premium px-5 py-3 fw-bold border-2 shadow-sm">
+                Browse All Products <i class="fa-solid fa-chevron-right ms-2 small"></i>
+            </a>
+        </div>
+    </div>
+</section>
+
+<!-- Newsletter Section -->
+<section class="py-5 bg-white">
+    <div class="container">
+        <div class="bg-primary rounded-5 p-5 position-relative overflow-hidden" style="background-color: var(--primary-blue) !important;">
+            <div class="row align-items-center position-relative" style="z-index: 2;">
+                <div class="col-lg-6 mb-4 mb-lg-0 text-white">
+                    <h2 class="display-6 fw-bold mb-3">Stay in the Orbit</h2>
+                    <p class="mb-0 opacity-75">Subscribe to get exclusive access to new launches, special offers, and early-bird discounts.</p>
+                </div>
+                <div class="col-lg-6">
+                    <form class="d-flex gap-2">
+                        <input type="email" class="form-control py-3 px-4 border-0 rounded-4" placeholder="Enter your email address">
+                        <button type="submit" class="btn btn-premium px-4 py-3 rounded-4 fw-bold text-uppercase">Join Now</button>
+                    </form>
+                    <p class="text-white opacity-50 small mt-3 mb-0 text-center text-lg-start">
+                        <i class="fa-solid fa-shield-check me-1"></i> We respect your privacy. Unsubscribe anytime.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}
+

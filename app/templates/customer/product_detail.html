@@ -1,0 +1,262 @@
+{% extends "base.html" %}
+
+{% block title %}{{ product.name }} | Gravity Store{% endblock %}
+
+{% block content %}
+<section class="py-5" style="background-color: var(--clean-white);">
+    <div class="container">
+        <!-- Breadcrumb -->
+        <nav aria-label="breadcrumb" class="mb-4">
+            <ol class="breadcrumb small text-uppercase fw-bold ls-wide mb-0">
+                <li class="breadcrumb-item"><a href="{{ url_for('customer.index') }}" class="text-decoration-none text-muted">Home</a></li>
+                <li class="breadcrumb-item"><a href="{{ url_for('customer.shop') }}" class="text-decoration-none text-muted">Collections</a></li>
+                <li class="breadcrumb-item active text-primary" aria-current="page">{{ product.name }}</li>
+            </ol>
+        </nav>
+
+        <div class="row g-5">
+            <!-- Product Media Center -->
+            <div class="col-lg-7">
+                <div class="row g-3">
+                    <!-- Gallery Side -->
+                    <div class="col-2 d-none d-md-block">
+                        <div class="d-flex flex-column gap-3 sticky-top" style="top: 100px;">
+                            <!-- Main Image Thumbnail -->
+                            <div class="gallery-thumb active border rounded-3 p-1 cursor-pointer overflow-hidden shadow-sm" style="transition: all 0.3s;" onclick="switchMainImage('{{ url_for('static', filename='uploads/' + product.image) }}', this)">
+                                <img src="{{ url_for('static', filename='uploads/' + product.image) }}" class="img-fluid rounded-2">
+                            </div>
+                            <!-- Gallery Loop -->
+                            {% for img in product.gallery %}
+                            <div class="gallery-thumb border rounded-3 p-1 cursor-pointer overflow-hidden shadow-sm" style="transition: all 0.3s;" onclick="switchMainImage('{{ url_for('static', filename='uploads/' + img.image_url) }}', this)">
+                                <img src="{{ url_for('static', filename='uploads/' + img.image_url) }}" class="img-fluid rounded-2">
+                            </div>
+                            {% endfor %}
+                            
+                            {% if product.video_url %}
+                            <div class="gallery-thumb border rounded-3 p-1 cursor-pointer overflow-hidden shadow-sm bg-light d-flex align-items-center justify-content-center" data-bs-toggle="modal" data-bs-target="#videoModal">
+                                <i class="fa-brands fa-youtube fa-2x text-danger"></i>
+                            </div>
+                            {% endif %}
+                        </div>
+                    </div>
+                    
+                    <!-- Main Image View -->
+                    <div class="col-12 col-md-10">
+                        <div class="bg-white border rounded-5 shadow-sm p-4 text-center position-relative overflow-hidden main-image-frame" style="height: 600px;">
+                             <img id="mainProductImage" src="{{ url_for('static', filename='uploads/' + product.image) }}" class="img-fluid h-100 w-100 object-fit-contain" alt="{{ product.name }}">
+                             <div class="position-absolute top-0 end-0 m-4">
+                                <button class="btn btn-white btn-sm shadow-sm rounded-pill px-3 fw-bold border">
+                                    <i class="fa-solid fa-expand me-1"></i> Zoom
+                                </button>
+                             </div>
+                        </div>
+                        
+                        <!-- Mobile Gallery (Thumbnail row) -->
+                        <div class="d-md-none d-flex gap-2 overflow-auto py-3 no-scrollbar">
+                            <img src="{{ url_for('static', filename='uploads/' + product.image) }}" class="rounded-3 border" style="width: 70px; height: 70px; object-fit: cover;" onclick="switchMainImage('{{ url_for('static', filename='uploads/' + product.image) }}')">
+                            {% for img in product.gallery %}
+                            <img src="{{ url_for('static', filename='uploads/' + img.image_url) }}" class="rounded-3 border" style="width: 70px; height: 70px; object-fit: cover;" onclick="switchMainImage('{{ url_for('static', filename='uploads/' + img.image_url) }}')">
+                            {% endfor %}
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Product Information -->
+            <div class="col-lg-5">
+                <div class="ps-lg-2">
+                    <div class="d-flex align-items-center gap-2 mb-3">
+                        <span class="badge bg-primary text-white text-uppercase px-3 py-2 fw-bold" style="letter-spacing: 0.1em; background-color: var(--primary-blue) !important;">
+                            {{ product.category }}
+                        </span>
+                        {% if product.brand %}
+                        <span class="text-muted small fw-bold text-uppercase ls-wide border-start ps-2">
+                            <i class="fa-solid fa-tag me-1 text-primary"></i> {{ product.brand }}
+                        </span>
+                        {% endif %}
+                    </div>
+                    
+                    <h1 class="display-6 fw-bold mb-3" style="color: var(--primary-blue); font-family: 'Outfit', sans-serif;">{{ product.name }}</h1>
+                    
+                    {% if product.model_number %}
+                    <p class="text-muted small mb-4">Model: <span class="fw-bold text-dark">{{ product.model_number }}</span></p>
+                    {% endif %}
+
+                    <div class="d-flex align-items-center gap-3 mb-4">
+                        <div class="display-6 fw-bold" style="color: var(--primary-blue);">₹{{ "{:,.2f}".format(product.price) }}</div>
+                        <div class="text-muted text-decoration-line-through fs-5 opacity-50">₹{{ "{:,.2f}".format(product.price * 1.25) }}</div>
+                        <span class="badge bg-danger rounded-pill px-3 py-1 fw-bold">20% OFF</span>
+                    </div>
+
+                    <div class="p-4 rounded-4 border bg-light bg-opacity-50 mb-4">
+                        <div class="row g-3">
+                            <div class="col-6">
+                                <div class="small text-muted fw-bold text-uppercase mb-1">Availability</div>
+                                {% if product.stock > 10 %}
+                                    <div class="text-success fw-bold"><i class="fa-solid fa-circle-check me-1"></i> In Stock</div>
+                                {% elif product.stock > 0 %}
+                                    <div class="text-warning fw-bold"><i class="fa-solid fa-clock me-1"></i> Low Stock ({{ product.stock }})</div>
+                                {% else %}
+                                    <div class="text-danger fw-bold"><i class="fa-solid fa-circle-xmark me-1"></i> Sold Out</div>
+                                {% endif %}
+                            </div>
+                            <div class="col-6">
+                                <div class="small text-muted fw-bold text-uppercase mb-1">Delivery</div>
+                                <div class="text-dark fw-bold"><i class="fa-solid fa-truck me-1"></i> Next Day</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="d-grid gap-3 mb-5">
+                        <div class="row g-2">
+                            <div class="col-12">
+                                <a href="{{ url_for('customer.add_to_cart', id=product.id) }}" class="btn btn-primary btn-lg w-100 py-3 rounded-pill fw-bold shadow-sm" style="background-color: var(--primary-blue) !important; border:none;">
+                                    <i class="fa-solid fa-bag-shopping me-2"></i> ADD TO BASKET
+                                </a>
+                            </div>
+                            <div class="col-12">
+                                <a href="{{ url_for('customer.checkout') }}?direct_id={{ product.id }}" class="btn btn-action-orange btn-lg w-100 py-3 rounded-pill fw-bold text-white shadow-sm border-0">
+                                    <i class="fa-solid fa-bolt me-2"></i> EXPRESS BUY
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Tabs/Details Switcher -->
+                    <div class="product-tabs">
+                        <ul class="nav nav-pills gap-3 border-bottom pb-3 mb-4" id="pills-tab" role="tablist">
+                            <li class="nav-item" role="presentation">
+                                <button class="nav-link active rounded-pill fw-bold small text-uppercase" id="pills-description-tab" data-bs-toggle="pill" data-bs-target="#pills-description" type="button" role="tab">Overview</button>
+                            </li>
+                            <li class="nav-item" role="presentation">
+                                <button class="nav-link rounded-pill fw-bold small text-uppercase" id="pills-specs-tab" data-bs-toggle="pill" data-bs-target="#pills-specs" type="button" role="tab">Specifications</button>
+                            </li>
+                            <li class="nav-item" role="presentation">
+                                <button class="nav-link rounded-pill fw-bold small text-uppercase" id="pills-usage-tab" data-bs-toggle="pill" data-bs-target="#pills-usage" type="button" role="tab">Usage</button>
+                            </li>
+                        </ul>
+                        <div class="tab-content" id="pills-tabContent">
+                            <div class="tab-pane fade show active" id="pills-description" role="tabpanel">
+                                <p class="text-secondary" style="line-height: 1.8;">{{ product.description }}</p>
+                            </div>
+                            <div class="tab-pane fade" id="pills-specs" role="tabpanel">
+                                <div class="table-responsive">
+                                    <table class="table table-sm table-borderless align-middle mb-0">
+                                        <tbody>
+                                            {% if product.brand %}
+                                            <tr>
+                                                <th class="ps-0 text-muted fw-normal" width="40%">Manufacturer</th>
+                                                <td class="fw-bold">{{ product.brand }}</td>
+                                            </tr>
+                                            {% endif %}
+                                            {% if product.model_number %}
+                                            <tr>
+                                                <th class="ps-0 text-muted fw-normal">Model number</th>
+                                                <td class="fw-bold">{{ product.model_number }}</td>
+                                            </tr>
+                                            {% endif %}
+                                            {% if product.material %}
+                                            <tr>
+                                                <th class="ps-0 text-muted fw-normal">Prime Material</th>
+                                                <td class="fw-bold">{{ product.material }}</td>
+                                            </tr>
+                                            {% endif %}
+                                            
+                                            <!-- Dynamic Specs -->
+                                            {% if product.specifications %}
+                                                {% for line in product.specifications.split('\n') %}
+                                                    {% if ':' in line %}
+                                                        {% set parts = line.split(':') %}
+                                                        <tr>
+                                                            <th class="ps-0 text-muted fw-normal">{{ parts[0].strip() }}</th>
+                                                            <td class="fw-bold">{{ parts[1].strip() }}</td>
+                                                        </tr>
+                                                    {% endif %}
+                                                {% endfor %}
+                                            {% endif %}
+                                        </tbody>
+                                    </table>
+                                </div>
+                            </div>
+                            <div class="tab-pane fade" id="pills-usage" role="tabpanel">
+                                <div class="bg-light p-4 rounded-4 text-secondary">
+                                    <h6 class="fw-bold text-primary mb-3">How to use:</h6>
+                                    {{ product.usage_instructions or 'Please refer to the detailed manual included in the packaging for best results.' }}
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Video Modal -->
+{% if product.video_url %}
+<div class="modal fade" id="videoModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered modal-xl">
+        <div class="modal-content bg-transparent border-0">
+            <div class="modal-header border-0 p-0 mb-3 justify-content-end">
+                <button type="button" class="btn btn-white rounded-circle d-flex align-items-center justify-content-center p-0" data-bs-dismiss="modal" style="width: 40px; height: 40px;">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+            <div class="modal-body p-0 rounded-5 overflow-hidden shadow-lg border border-white border-4">
+                <div class="ratio ratio-16x9">
+                    <!-- Replace watch?v= with embed/ if it's a youtube link -->
+                    {% if 'youtube.com' in product.video_url %}
+                        <iframe src="{{ product.video_url.replace('watch?v=', 'embed/') }}" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+                    {% else %}
+                        <iframe src="{{ product.video_url }}" allowfullscreen></iframe>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endif %}
+
+<style>
+    .gallery-thumb.active {
+        border-color: var(--primary-blue) !important;
+        background-color: var(--primary-blue-subtle);
+    }
+    .gallery-thumb:hover {
+        transform: scale(1.05);
+        border-color: var(--action-orange) !important;
+    }
+    .cursor-pointer { cursor: pointer; }
+    .ls-wide { letter-spacing: 0.1em; }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    
+    .nav-pills .nav-link {
+        color: var(--primary-blue);
+        border: 1px solid #eee;
+    }
+    .nav-pills .nav-link.active {
+        background-color: var(--primary-blue) !important;
+        color: white;
+    }
+    .main-image-frame {
+        transition: transform 0.3s ease;
+    }
+    .main-image-frame:hover {
+        box-shadow: 0 1rem 3rem rgba(0,0,0,0.1) !important;
+    }
+    .object-fit-contain { object-fit: contain; }
+</style>
+
+<script>
+function switchMainImage(url, thumbElement) {
+    document.getElementById('mainProductImage').src = url;
+    
+    if(thumbElement) {
+        // Remove active class from all
+        document.querySelectorAll('.gallery-thumb').forEach(el => el.classList.remove('active'));
+        // Add to current
+        thumbElement.classList.add('active');
+    }
+}
+</script>
+{% endblock %}

@@ -1,0 +1,68 @@
+{% extends "base.html" %}
+
+{% block title %}Create Account | Gravity Store{% endblock %}
+
+{% block content %}
+<section class="py-5" style="background: linear-gradient(135deg, #f8fafc 0%, #eff6ff 100%); min-height: 80vh; display: flex; align-items: center;">
+    <div class="container">
+        <div class="row justify-content-center">
+            <div class="col-md-5 col-lg-5">
+                <div class="card border-0 shadow-lg rounded-4 p-4 p-md-5 bg-white">
+                    <div class="text-center mb-4">
+                        <div class="mb-3">
+                            <i class="fa-solid fa-user-plus fa-3x text-primary" style="color: var(--primary-blue) !important;"></i>
+                        </div>
+                        <h2 class="fw-bold mb-1">Create Account</h2>
+                        <p class="text-muted small">Join Gravity Store and start shopping today</p>
+                    </div>
+                    
+                    <form method="POST">
+                        <div class="mb-3">
+                            <label class="form-label small text-uppercase fw-bold">Full Name</label>
+                            <div class="input-group">
+                                <span class="input-group-text bg-light border-end-0 text-muted"><i class="fa-solid fa-user"></i></span>
+                                <input type="text" name="name" class="form-control border-start-0 ps-0" placeholder="John Doe" required>
+                            </div>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label small text-uppercase fw-bold">Email Address</label>
+                            <div class="input-group">
+                                <span class="input-group-text bg-light border-end-0 text-muted"><i class="fa-solid fa-envelope"></i></span>
+                                <input type="email" name="email" class="form-control border-start-0 ps-0" placeholder="name@example.com" required>
+                            </div>
+                        </div>
+                        <div class="mb-4">
+                            <label class="form-label small text-uppercase fw-bold">Create Password</label>
+                            <div class="input-group">
+                                <span class="input-group-text bg-light border-end-0 text-muted"><i class="fa-solid fa-lock"></i></span>
+                                <input type="password" name="password" class="form-control border-start-0 ps-0" placeholder="••••••••" required>
+                            </div>
+                            <div class="form-text small mt-2">Must be at least 8 characters long.</div>
+                        </div>
+                        
+                        <div class="mb-4 form-check">
+                            <input type="checkbox" class="form-check-input" id="terms" required>
+                            <label class="form-check-label text-muted small" for="terms">
+                                I agree to the <a href="#" class="text-decoration-none" style="color: var(--primary-blue);">Terms & Conditions</a> and <a href="#" class="text-decoration-none" style="color: var(--primary-blue);">Privacy Policy</a>.
+                            </label>
+                        </div>
+                        
+                        <button type="submit" class="btn btn-premium w-100 py-3 fw-bold text-uppercase ls-wide">Create Account</button>
+                    </form>
+
+                    <div class="text-center mt-5">
+                        <p class="text-muted small">Already part of the orbit? <a href="{{ url_for('auth.login') }}" class="fw-bold text-decoration-none" style="color: var(--primary-blue);">Sign in here</a></p>
+                    </div>
+                </div>
+                
+                <div class="text-center mt-4">
+                    <p class="text-muted" style="font-size: 0.8rem;">
+                        <i class="fa-solid fa-shield-halved me-1"></i> Data Protection Guaranteed
+                    </p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}
+

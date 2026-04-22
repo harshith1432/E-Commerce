@@ -1,0 +1,94 @@
+{% extends "base.html" %}
+
+{% block title %}Manage Orders | Admin{% endblock %}
+
+{% block content %}
+<div class="container-fluid bg-light min-vh-100">
+    <div class="row">
+        <!-- Sidebar -->
+        <div class="col-md-2 p-0 admin-sidebar d-none d-md-block shadow-sm">
+            <div class="px-4 mb-4">
+                <h5 class="small text-uppercase fw-bold text-muted ls-widest">Management</h5>
+            </div>
+            <nav class="nav flex-column">
+                <a href="{{ url_for('admin.dashboard') }}" class="sidebar-link">
+                    <i class="fa-solid fa-chart-pie"></i> Overview
+                </a>
+                <a href="{{ url_for('admin.manage_products') }}" class="sidebar-link">
+                    <i class="fa-solid fa-boxes-packing"></i> Products
+                </a>
+                <a href="{{ url_for('admin.manage_orders') }}" class="sidebar-link active">
+                    <i class="fa-solid fa-file-invoice-dollar"></i> Orders
+                </a>
+                <a href="{{ url_for('admin.manage_users') }}" class="sidebar-link">
+                    <i class="fa-solid fa-user-gear"></i> Users
+                </a>
+                <a href="{{ url_for('admin.messages') }}" class="sidebar-link">
+                    <i class="fa-solid fa-envelope"></i> Support Messages
+                </a>
+            </nav>
+        </div>
+
+        <div class="col-md-10 py-5 px-lg-5">
+            <div class="mb-5">
+                <h1 class="h2 fw-bold mb-0" style="color: var(--primary-blue);">Order Fulfillment</h1>
+                <p class="text-muted mb-0">Total of {{ orders|length }} orders received.</p>
+            </div>
+
+            <div class="card border-0 shadow-sm rounded-4 overflow-hidden bg-white">
+                <div class="table-responsive">
+                    <table class="table table-hover align-middle mb-0 glass-table">
+                        <thead>
+                            <tr>
+                                <th class="ps-4">ID</th>
+                                <th>Customer</th>
+                                <th>Grand Total</th>
+                                <th>Status</th>
+                                <th>Date & Time</th>
+                                <th class="text-end pe-4">Update Status</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for order in orders %}
+                            <tr>
+                                <td class="ps-4 fw-bold text-muted">#{{ order.id }}</td>
+                                <td>
+                                    <div class="fw-bold text-dark">{{ order.customer.name }}</div>
+                                    <div class="small text-muted">{{ order.customer.email }}</div>
+                                </td>
+                                <td class="fw-bold" style="color: var(--primary-blue);">₹{{ "{:,.2f}".format(order.total_price) }}</td>
+                                <td>
+                                    {% if order.status == 'Delivered' %}
+                                        <span class="badge bg-success-subtle text-success border border-success border-opacity-10 px-3 py-2 rounded-pill">Delivered</span>
+                                    {% elif order.status == 'Shipped' %}
+                                        <span class="badge bg-primary-subtle text-primary border border-primary border-opacity-10 px-3 py-2 rounded-pill">Shipped</span>
+                                    {% else %}
+                                        <span class="badge bg-warning-subtle text-warning border border-warning border-opacity-10 px-3 py-2 rounded-pill">Pending</span>
+                                    {% endif %}
+                                </td>
+                                <td class="text-muted small">{{ order.created_at.strftime('%b %d, %H:%M') }}</td>
+                                <td class="text-end pe-4">
+                                    <form action="{{ url_for('admin.update_order_status', id=order.id) }}" method="POST" class="d-flex align-items-center justify-content-end gap-2">
+                                        <select name="status" class="form-select form-select-sm bg-light border px-3 rounded-pill" style="width: 140px;">
+                                            <option value="Pending" {% if order.status == 'Pending' %}selected{% endif %}>Pending</option>
+                                            <option value="Shipped" {% if order.status == 'Shipped' %}selected{% endif %}>Shipped</option>
+                                            <option value="Delivered" {% if order.status == 'Delivered' %}selected{% endif %}>Delivered</option>
+                                        </select>
+                                        <button type="submit" class="btn btn-sm btn-premium rounded-pill px-3">Update</button>
+                                    </form>
+                                </td>
+                            </tr>
+                            {% endfor %}
+                            {% if not orders %}
+                            <tr>
+                                <td colspan="6" class="text-center py-5 text-muted">No orders found in the system.</td>
+                            </tr>
+                            {% endif %}
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

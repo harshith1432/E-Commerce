@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}Gravity Store | Premium eCommerce{% endblock %}</title>
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/index.css') }}">
+</head>
+<body>
+
+    <!-- Skip Link for Accessibility -->
+    <a href="#main-content" class="skip-link">Skip to main content</a>
+
+    <!-- Top Trust Bar -->
+    <div class="py-2 bg-dark text-white text-center small fw-bold" style="font-size: 0.75rem; letter-spacing: 1px;">
+        <i class="fa-solid fa-truck-fast me-2 text-warning"></i> FREE SHIPPING ON ALL PREMIUM ORDERS OVER ₹10,000
+    </div>
+
+    <!-- Navbar -->
+    <nav class="navbar navbar-expand-lg glass-navbar sticky-top shadow-sm py-3">
+        <div class="container">
+            <a class="navbar-brand d-flex align-items-center" href="{{ url_for('customer.index') }}">
+                <i class="fa-solid fa-bolt-lightning me-2 text-warning"></i> GRAVITY<span>STORE</span>
+            </a>
+            
+            <!-- Mobile Toggler -->
+            <button class="navbar-toggler border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <!-- Search Bar (Amazon Style) -->
+                <form class="d-flex mx-auto col-lg-6 mb-3 mb-lg-0 px-lg-4" action="{{ url_for('customer.shop') }}">
+                    <div class="input-group w-100 shadow-sm rounded-8">
+                        <input type="text" name="search" class="form-control border-end-0" placeholder="Search for premium products..." aria-label="Search" style="height: 45px;">
+                        <button class="btn btn-action-orange px-4" type="submit">
+                            <i class="fa-solid fa-magnifying-glass"></i>
+                        </button>
+                    </div>
+                </form>
+
+                <ul class="navbar-nav ms-auto align-items-center">
+                    <li class="nav-item">
+                        <a class="nav-link" href="{{ url_for('customer.shop') }}">Browse Shop</a>
+                    </li>
+                    <li class="nav-item me-2">
+                        <a class="nav-link position-relative px-3" href="{{ url_for('customer.view_cart') }}">
+                            <i class="fa-solid fa-cart-shopping fs-5"></i>
+                            <span class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-action-orange" style="font-size: 0.65rem; color: #000;">
+                                {{ cart_count }}
+                            </span>
+                        </a>
+                    </li>
+
+                    {% if current_user.is_authenticated %}
+                        <li class="nav-item dropdown ms-lg-3">
+                            <a class="nav-link dropdown-toggle fw-bold d-flex align-items-center" href="#" id="navbarDropdown" role="button" data-bs-toggle="dropdown">
+                                <div class="avatar-sm me-2">
+                                    {% if current_user.avatar %}
+                                        <img src="{{ url_for('static', filename='uploads/' + current_user.avatar) }}" class="rounded-circle" style="width: 32px; height: 32px; object-fit: cover; border: 2px solid var(--primary-blue);">
+                                    {% else %}
+                                        <i class="fa-regular fa-circle-user fs-4"></i>
+                                    {% endif %}
+                                </div>
+                                <span class="d-none d-lg-inline">Hello, {{ current_user.name.split()[0] }}</span>
+                            </a>
+                            <ul class="dropdown-menu dropdown-menu-end border-0 shadow-lg mt-2 p-2">
+                                {% if current_user.role == 'admin' %}
+                                    <li><a class="dropdown-item py-2 rounded" href="{{ url_for('admin.dashboard') }}"><i class="fa-solid fa-gauge me-2 text-primary"></i> Admin Dashboard</a></li>
+                                    <li><hr class="dropdown-divider"></li>
+                                {% endif %}
+                                <li><a class="dropdown-item py-2 rounded" href="{{ url_for('customer.profile') }}"><i class="fa-regular fa-user me-2 text-primary"></i> My Account</a></li>
+                                <li><a class="dropdown-item py-2 rounded" href="{{ url_for('customer.order_history') }}"><i class="fa-solid fa-box me-2 text-primary"></i> Order History</a></li>
+                                <li><hr class="dropdown-divider"></li>
+                                <li><a class="dropdown-item py-2 rounded text-danger" href="{{ url_for('auth.logout') }}"><i class="fa-solid fa-sign-out me-2"></i> Sign Out</a></li>
+                            </ul>
+                        </li>
+                    {% else %}
+                        <li class="nav-item ms-lg-3">
+                            <a class="btn btn-outline-premium px-4" href="{{ url_for('auth.login') }}">Login</a>
+                        </li>
+                        <li class="nav-item ms-2">
+                            <a class="btn btn-action-orange px-4" href="{{ url_for('auth.signup') }}">Sign Up</a>
+                        </li>
+                    {% endif %}
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Flash Messages -->
+    <div class="flash-container">
+        {% with messages = get_flashed_messages(with_categories=true) %}
+            {% if messages %}
+                {% for category, message in messages %}
+                    <div class="alert alert-{{ category }} alert-glass alert-dismissible fade show" role="alert">
+                        <i class="fa-solid fa-circle-info me-2"></i> {{ message }}
+                        <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+                    </div>
+                {% endfor %}
+            {% endif %}
+        {% endwith %}
+    </div>
+
+    <!-- Main Content -->
+    <main id="main-content" class="min-vh-100">
+        {% block content %}{% endblock %}
+    </main>
+
+    <!-- Footer -->
+    <footer class="py-5 mt-5">
+        <div class="container">
+            <div class="row g-4">
+                <div class="col-lg-4 mb-4 mb-lg-0">
+                    <h4 class="navbar-brand mb-3">GRAVITY<span>STORE</span></h4>
+                    <p class="text-muted pe-lg-5">Redefining the standard of tech and lifestyle hardware. We bring you the future, today, with a focus on trust, reliability, and modern design.</p>
+                    <div class="d-flex gap-3 mt-4">
+                        <a href="#" class="btn btn-outline-secondary btn-sm rounded-circle p-2" style="width: 35px; height: 35px;"><i class="fa-brands fa-facebook-f"></i></a>
+                        <a href="#" class="btn btn-outline-secondary btn-sm rounded-circle p-2" style="width: 35px; height: 35px;"><i class="fa-brands fa-twitter"></i></a>
+                        <a href="#" class="btn btn-outline-secondary btn-sm rounded-circle p-2" style="width: 35px; height: 35px;"><i class="fa-brands fa-instagram"></i></a>
+                    </div>
+                </div>
+                <div class="col-6 col-lg-2">
+                    <h5 class="mb-4">Quick Links</h5>
+                    <ul class="list-unstyled">
+                        <li class="mb-2"><a href="{{ url_for('customer.shop') }}" class="text-muted text-decoration-none">Shop Products</a></li>
+                        <li class="mb-2"><a href="{{ url_for('customer.about') }}" class="text-muted text-decoration-none">About Us</a></li>
+                        <li class="mb-2"><a href="{{ url_for('customer.privacy') }}" class="text-muted text-decoration-none">Privacy Policy</a></li>
+                        <li class="mb-2"><a href="{{ url_for('customer.terms') }}" class="text-muted text-decoration-none">Terms of Service</a></li>
+                    </ul>
+                </div>
+                <div class="col-6 col-lg-2">
+                    <h5 class="mb-4">Support</h5>
+                    <ul class="list-unstyled">
+                        <li class="mb-2"><a href="{{ url_for('customer.contact') }}" class="text-muted text-decoration-none">Contact Us</a></li>
+                        <li class="mb-2"><a href="{{ url_for('customer.order_history') }}" class="text-muted text-decoration-none">Track Order</a></li>
+                        <li class="mb-2"><a href="{{ url_for('customer.shipping') }}" class="text-muted text-decoration-none">Shipping Info</a></li>
+                        <li class="mb-2"><a href="{{ url_for('customer.returns') }}" class="text-muted text-decoration-none">Returns Center</a></li>
+                        <li class="mb-2"><a href="{{ url_for('customer.size_guide') }}" class="text-muted text-decoration-none">Size Guide</a></li>
+                    </ul>
+                </div>
+                <div class="col-lg-4">
+                    <h5 class="mb-4">Newsletter</h5>
+                    <p class="text-muted small mb-4">Join our community and get 10% off your first premium purchase.</p>
+                    <div class="input-group mb-3">
+                        <input type="email" class="form-control" placeholder="Enter your email" aria-label="Email Address">
+                        <button class="btn btn-premium" type="button">Join</button>
+                    </div>
+                </div>
+            </div>
+            <hr class="my-5 border-secondary border-opacity-25">
+            <div class="row align-items-center">
+                <div class="col-md-6 text-center text-md-start mb-3 mb-md-0">
+                    <small class="text-muted">&copy; 2026 Gravity Store. All rights reserved. Designed for Excellence.</small>
+                </div>
+                <div class="col-md-6 text-center text-md-end">
+                    <div class="payment-icons">
+                        <i class="fa-brands fa-cc-visa mx-2 fs-4 text-muted"></i>
+                        <i class="fa-brands fa-cc-mastercard mx-2 fs-4 text-muted"></i>
+                        <i class="fa-brands fa-cc-stripe mx-2 fs-4 text-muted"></i>
+                        <i class="fa-brands fa-cc-paypal mx-2 fs-4 text-muted"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Bootstrap 5 JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    {% block scripts %}{% endblock %}
+</body>
+</html>
+

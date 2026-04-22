@@ -1,0 +1,94 @@
+{% extends "base.html" %}
+
+{% block title %}Admin | Gravity Store{% endblock %}
+
+{% block content %}
+<div class="container-fluid bg-light min-vh-100">
+    <div class="row">
+        <!-- Sidebar -->
+        <div class="col-md-2 p-0 admin-sidebar d-none d-md-block shadow-sm bg-white" style="min-height: 100vh;">
+            <div class="py-4 px-4 mb-4 border-bottom">
+                <a class="navbar-brand d-flex align-items-center justify-content-center" href="{{ url_for('customer.index') }}">
+                    <i class="fa-solid fa-bolt-lightning me-2 text-warning"></i> GRAVITY<span>STORE</span>
+                </a>
+            </div>
+            
+            <div class="px-4 mb-3 mt-4">
+                <h5 class="small text-uppercase fw-bold text-muted ls-widest" style="font-size: 0.7rem;">Management</h5>
+            </div>
+            <nav class="nav flex-column admin-nav">
+                <a href="{{ url_for('admin.dashboard') }}" class="sidebar-link {% if request.endpoint == 'admin.dashboard' %}active{% endif %}">
+                    <i class="fa-solid fa-chart-pie me-2"></i> Overview
+                </a>
+                <a href="{{ url_for('admin.manage_products') }}" class="sidebar-link {% if 'product' in request.endpoint %}active{% endif %}">
+                    <i class="fa-solid fa-boxes-packing me-2"></i> Products
+                </a>
+                <a href="{{ url_for('admin.manage_orders') }}" class="sidebar-link {% if 'order' in request.endpoint %}active{% endif %}">
+                    <i class="fa-solid fa-file-invoice-dollar me-2"></i> Orders
+                </a>
+                <a href="{{ url_for('admin.manage_users') }}" class="sidebar-link {% if 'user' in request.endpoint %}active{% endif %}">
+                    <i class="fa-solid fa-user-gear me-2"></i> Users
+                </a>
+                <a href="{{ url_for('admin.messages') }}" class="sidebar-link {% if 'message' in request.endpoint %}active{% endif %}">
+                    <i class="fa-solid fa-envelope me-2"></i> Support Tickets
+                </a>
+            </nav>
+            
+            <div class="px-4 mt-5 mb-3">
+                <h5 class="small text-uppercase fw-bold text-muted ls-widest" style="font-size: 0.7rem;">Store Front</h5>
+            </div>
+            <nav class="nav flex-column admin-nav">
+                <a href="{{ url_for('customer.index') }}" class="sidebar-link">
+                    <i class="fa-solid fa-shop me-2"></i> View Shop
+                </a>
+                <a href="{{ url_for('auth.logout') }}" class="sidebar-link text-danger mt-4">
+                    <i class="fa-solid fa-sign-out me-2"></i> Logout
+                </a>
+            </nav>
+        </div>
+
+        <!-- Main Content Area -->
+        <div class="col-md-10 py-5 px-lg-5">
+            {% block admin_content %}{% endblock %}
+        </div>
+    </div>
+</div>
+
+<style>
+    .admin-sidebar {
+        background-color: #fff;
+        border-right: 1px solid rgba(0,0,0,0.05);
+        position: sticky;
+        top: 0;
+    }
+    
+    .sidebar-link {
+        padding: 12px 24px;
+        color: #6c757d;
+        text-decoration: none;
+        font-weight: 500;
+        transition: all 0.2s;
+        border-right: 4px solid transparent;
+        display: flex;
+        align-items: center;
+    }
+    
+    .sidebar-link:hover {
+        background-color: rgba(0, 51, 102, 0.03);
+        color: var(--primary-blue);
+    }
+    
+    .sidebar-link.active {
+        background-color: rgba(0, 51, 102, 0.05);
+        color: var(--primary-blue);
+        border-right-color: var(--primary-blue);
+        font-weight: 700;
+    }
+    
+    .sidebar-link i {
+        width: 25px;
+    }
+
+    .ls-widest { letter-spacing: 2px; }
+</style>
+{% endblock %}

@@ -1,0 +1,172 @@
+{% extends "base.html" %}
+
+{% block title %}Secure Checkout | Gravity Store{% endblock %}
+
+{% block content %}
+<section class="py-5 bg-light min-vh-100">
+    <div class="container">
+        <!-- Progress Header -->
+        <div class="row justify-content-center mb-5">
+            <div class="col-lg-8">
+                <div class="d-flex justify-content-between align-items-center position-relative">
+                    <div class="position-absolute top-50 start-0 end-0 border-top z-0" style="margin-top: -10px;"></div>
+                    <div class="bg-primary-blue text-white rounded-circle d-flex align-items-center justify-content-center shadow-sm z-1" style="width: 40px; height: 40px; background-color: var(--primary-blue) !important;">
+                        <i class="fa-solid fa-check small"></i>
+                    </div>
+                    <div class="bg-primary-blue text-white rounded-circle d-flex align-items-center justify-content-center shadow-sm z-1" style="width: 40px; height: 40px; background-color: var(--primary-blue) !important;">
+                        <span class="small fw-bold">2</span>
+                    </div>
+                    <div class="bg-white text-muted rounded-circle d-flex align-items-center justify-content-center border shadow-sm z-1" style="width: 40px; height: 40px;">
+                        <span class="small fw-bold">3</span>
+                    </div>
+                </div>
+                <div class="d-flex justify-content-between mt-2 small fw-bold text-uppercase ls-wide">
+                    <span class="text-muted">Cart</span>
+                    <span class="text-primary-blue" style="color: var(--primary-blue) !important;">Checkout</span>
+                    <span class="text-muted">Confirmation</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="row g-4">
+            <!-- Left Side: Shipping & Payment -->
+            <div class="col-lg-7">
+                <div class="card border-0 shadow-premium rounded-4 p-4 p-md-5 mb-4">
+                    <div class="d-flex align-items-center gap-3 mb-4">
+                        <div class="bg-primary-blue bg-opacity-10 p-2 rounded text-primary-blue" style="color: var(--primary-blue) !important;">
+                            <i class="fa-solid fa-truck"></i>
+                        </div>
+                        <h4 class="fw-bold mb-0" style="color: var(--primary-blue);">Shipping Details</h4>
+                    </div>
+
+                    <form id="checkout-form" method="POST" action="{{ url_for('customer.checkout', product_id=request.args.get('product_id')) }}">
+                        <div class="row g-3">
+                            <div class="col-12 mb-3">
+                                <label class="form-label small fw-bold text-muted">FULL NAME</label>
+                                <input type="text" name="name" class="form-control form-control-lg bg-light border-0 px-4 rounded-8" value="{{ current_user.name }}" required>
+                            </div>
+                            <div class="col-12 mb-3">
+                                <label class="form-label small fw-bold text-muted">SHIPPING ADDRESS</label>
+                                <textarea name="address" class="form-control bg-light border-0 px-4 rounded-4" rows="3" placeholder="Street address, apartment, suite, etc." required></textarea>
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <label class="form-label small fw-bold text-muted">CITY</label>
+                                <input type="text" name="city" class="form-control bg-light border-0 px-4 rounded-8" placeholder="New York" required>
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <label class="form-label small fw-bold text-muted">POSTAL CODE</label>
+                                <input type="text" name="postal_code" class="form-control bg-light border-0 px-4 rounded-8" placeholder="10001" required>
+                            </div>
+                        </div>
+
+                        <div class="d-flex align-items-center gap-3 mt-5 mb-4 border-top pt-5">
+                            <div class="bg-primary-blue bg-opacity-10 p-2 rounded text-primary-blue" style="color: var(--primary-blue) !important;">
+                                <i class="fa-solid fa-credit-card"></i>
+                            </div>
+                            <h4 class="fw-bold mb-0" style="color: var(--primary-blue);">Secure Payment</h4>
+                        </div>
+
+                        <div class="payment-card rounded-4 border p-4 bg-light mb-4 position-relative overflow-hidden">
+                            <div class="d-flex justify-content-between align-items-center mb-4">
+                                <span class="badge bg-white text-dark shadow-sm px-3 py-2 border rounded-pill">
+                                    <i class="fa-solid fa-lock me-2 text-success"></i>Encrypted Transaction
+                                </span>
+                                <div class="d-flex gap-2">
+                                    <img src="https://upload.wikimedia.org/wikipedia/commons/5/5e/Visa_Inc._logo.svg" height="15" class="grey-scale opacity-50">
+                                    <img src="https://upload.wikimedia.org/wikipedia/commons/2/2a/Mastercard-logo.svg" height="20" class="grey-scale opacity-50">
+                                </div>
+                            </div>
+                            
+                            <div class="mb-3">
+                                <label class="form-label x-small fw-bold text-muted text-uppercase">Card Number</label>
+                                <input type="text" class="form-control border-0 shadow-none bg-white py-3 rounded-3" placeholder="**** **** **** 4242" value="**** **** **** 4242" disabled>
+                            </div>
+                            <div class="row g-3">
+                                <div class="col-6">
+                                    <label class="form-label x-small fw-bold text-muted text-uppercase">Expiry Date</label>
+                                    <input type="text" class="form-control border-0 shadow-none bg-white py-3 rounded-3" value="12/28" disabled>
+                                </div>
+                                <div class="col-6">
+                                    <label class="form-label x-small fw-bold text-muted text-uppercase">CVC</label>
+                                    <input type="text" class="form-control border-0 shadow-none bg-white py-3 rounded-3" value="***" disabled>
+                                </div>
+                            </div>
+                            
+                            <div class="alert alert-info mt-4 border-0 rounded-4 x-small py-2 mb-0">
+                                <i class="fa-solid fa-info-circle me-2"></i> This is a secure demo environment. No real funds will be charged.
+                            </div>
+                        </div>
+
+                        <button type="submit" class="btn btn-action-orange btn-lg w-100 py-3 rounded-8 fw-bold shadow-lg mt-4 transition-all">
+                            PLACE ORDER (₹{{ "{:,.2f}".format(total) }})
+                        </button>
+                    </form>
+                </div>
+            </div>
+
+            <!-- Right Side: Order Summary -->
+            <div class="col-lg-5">
+                <div class="card border-0 shadow-premium rounded-4 p-4 sticky-top" style="top: 100px;">
+                    <h5 class="fw-bold mb-4" style="color: var(--primary-blue);">{% if is_direct %}Checkout Summary{% else %}In Your Bag{% endif %}</h5>
+                    
+                    <div class="cart-items-summary mb-4" style="max-height: 400px; overflow-y: auto;">
+                        {% for item in checkout_items %}
+                        <div class="d-flex align-items-center justify-content-between mb-4 pb-3 border-bottom border-light">
+                            <div class="d-flex align-items-center gap-3">
+                                <div class="rounded-3 overflow-hidden border shadow-sm" style="width: 60px; height: 60px; flex-shrink: 0;">
+                                    {% if item.product.image %}
+                                        <img src="{{ url_for('static', filename='uploads/' + item.product.image) }}" class="w-100 h-100 object-fit-cover">
+                                    {% else %}
+                                        <img src="https://via.placeholder.com/60" class="w-100 h-100">
+                                    {% endif %}
+                                </div>
+                                <div>
+                                    <h6 class="mb-0 fw-bold small text-dark">{{ item.product.name }}</h6>
+                                    <span class="x-small text-muted">QTY: {{ item.quantity }}</span>
+                                </div>
+                            </div>
+                            <div class="fw-bold" style="color: var(--primary-blue); font-size: 0.9rem;">₹{{ "{:,.2f}".format(item.product.price * item.quantity) }}</div>
+                        </div>
+                        {% endfor %}
+                    </div>
+
+                    <div class="space-y-2">
+                        <div class="d-flex justify-content-between text-muted small">
+                            <span>Subtotal</span>
+                            <span class="fw-bold">₹{{ "{:,.2f}".format(total) }}</span>
+                        </div>
+                        <div class="d-flex justify-content-between text-muted small">
+                            <span>Shipping</span>
+                            <span class="text-success fw-bold">FREE</span>
+                        </div>
+                        <div class="d-flex justify-content-between text-muted small">
+                            <span>Taxes</span>
+                            <span class="fw-bold">₹0.00</span>
+                        </div>
+                        <div class="pt-3 border-top mt-3">
+                            <div class="d-flex justify-content-between align-items-center">
+                                <h5 class="fw-bold mb-0">Total Due</h5>
+                                <h4 class="fw-bold mb-0" style="color: var(--primary-blue);">₹{{ "{:,.2f}".format(total) }}</h4>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="mt-5 p-3 rounded-4 bg-light border border-dashed text-center">
+                        <i class="fa-solid fa-shield-halved fa-2x text-muted mb-3 opacity-25"></i>
+                        <p class="x-small text-muted mb-0">Your data is secured using industry-standard SSL encryption. Your order information is transmitted securely.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<style>
+    .ls-wide { letter-spacing: 0.1em; }
+    .grey-scale { filter: grayscale(100%); }
+    .x-small { font-size: 0.75rem; }
+    .border-dashed { border-style: dashed !important; }
+    .z-1 { z-index: 1; }
+    .z-0 { z-index: 0; }
+</style>
+{% endblock %}

@@ -1,0 +1,221 @@
+{% extends "admin/base_admin.html" %}
+
+{% block title %}Edit Product | Admin Panel{% endblock %}
+
+{% block admin_content %}
+<div class="mb-5 animate__animated animate__fadeIn">
+    <nav aria-label="breadcrumb" class="mb-4">
+        <ol class="breadcrumb small text-uppercase fw-bold ls-wide">
+            <li class="breadcrumb-item"><a href="{{ url_for('admin.dashboard') }}" class="text-decoration-none text-muted">Dashboard</a></li>
+            <li class="breadcrumb-item"><a href="{{ url_for('admin.manage_products') }}" class="text-decoration-none text-muted">Inventory</a></li>
+            <li class="breadcrumb-item active text-primary" aria-current="page">Edit Product</li>
+        </ol>
+    </nav>
+    <div class="d-flex justify-content-between align-items-center">
+        <div>
+            <h1 class="h2 fw-bold" style="color: var(--primary-blue);">Edit Listing</h1>
+            <p class="text-muted">Update product details, media, and technical specifications.</p>
+        </div>
+        <div class="text-muted small">
+            ID: <span class="fw-bold">#{{ product.id }}</span>
+        </div>
+    </div>
+</div>
+
+<form method="POST" enctype="multipart/form-data" class="animate__animated animate__fadeInUp">
+    <div class="row g-4">
+        <!-- Main Form Content -->
+        <div class="col-lg-8">
+            <!-- General Information -->
+            <div class="card border-0 shadow-sm rounded-4 bg-white mb-4">
+                <div class="card-header bg-white py-3 px-4 border-bottom">
+                    <h5 class="mb-0 fw-bold" style="color: var(--primary-blue);">
+                        <i class="fa-solid fa-circle-info me-2 text-primary"></i> General Information
+                    </h5>
+                </div>
+                <div class="card-body p-4">
+                    <div class="row g-3">
+                        <div class="col-12">
+                            <label class="form-label small fw-bold text-muted">PRODUCT TITLE</label>
+                            <input type="text" name="name" class="form-control bg-light border-0 px-3 py-2" value="{{ product.name }}" required>
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label small fw-bold text-muted">CATEGORY</label>
+                            <select name="category" class="form-select bg-light border-0 px-3 py-2" required>
+                                <option value="Electronics" {% if product.category == 'Electronics' %}selected{% endif %}>Electronics</option>
+                                <option value="Fashion" {% if product.category == 'Fashion' %}selected{% endif %}>Fashion</option>
+                                <option value="Accessories" {% if product.category == 'Accessories' %}selected{% endif %}>Accessories</option>
+                                <option value="Home & Kitchen" {% if product.category == 'Home & Kitchen' %}selected{% endif %}>Home & Kitchen</option>
+                                <option value="Gadgets" {% if product.category == 'Gadgets' %}selected{% endif %}>Gadgets</option>
+                            </select>
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label small fw-bold text-muted">BRAND NAME</label>
+                            <input type="text" name="brand" class="form-control bg-light border-0 px-3 py-2" value="{{ product.brand or '' }}" placeholder="e.g. Sony, Apple, Nike">
+                        </div>
+                        <div class="col-12">
+                            <label class="form-label small fw-bold text-muted">PRODUCT DESCRIPTION</label>
+                            <textarea name="description" class="form-control bg-light border-0 px-3 py-2" rows="6" required>{{ product.description }}</textarea>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Media Section -->
+            <div class="card border-0 shadow-sm rounded-4 bg-white mb-4">
+                <div class="card-header bg-white py-3 px-4 border-bottom">
+                    <h5 class="mb-0 fw-bold" style="color: var(--primary-blue);">
+                        <i class="fa-solid fa-film me-2 text-primary"></i> Product Media
+                    </h5>
+                </div>
+                <div class="card-body p-4">
+                    <div class="row align-items-center mb-4">
+                        <div class="col-md-3 text-center">
+                            <div class="rounded-4 overflow-hidden border shadow-sm bg-white mb-2" style="height: 120px;">
+                                {% if product.image %}
+                                    <img src="{{ url_for('static', filename='uploads/' + product.image) }}" class="w-100 h-100 object-fit-cover" id="mainImagePreview">
+                                {% else %}
+                                    <div class="w-100 h-100 d-flex align-items-center justify-content-center text-muted bg-light">
+                                        <i class="fa-solid fa-image fa-2x"></i>
+                                    </div>
+                                {% endif %}
+                            </div>
+                            <span class="small text-muted fw-bold">Current Main</span>
+                        </div>
+                        <div class="col-md-9 pt-3 pt-md-0">
+                            <label class="form-label small fw-bold text-muted">CHANGE MAIN IMAGE</label>
+                            <div class="image-upload-wrapper bg-light border-2 border-dashed rounded-4 p-4 text-center">
+                                <i class="fa-solid fa-cloud-arrow-up fa-2x text-muted mb-2"></i>
+                                <p class="small text-muted mb-0">Click to replace main image</p>
+                                <input type="file" name="image" class="form-control" accept="image/*">
+                            </div>
+                            <p class="small text-muted mt-2 mb-0">Leave blank to keep current.</p>
+                        </div>
+                    </div>
+
+                    <div class="mb-4">
+                        <label class="form-label small fw-bold text-muted">ADD TO GALLERY</label>
+                        <div class="image-upload-wrapper bg-light border-2 border-dashed rounded-4 p-3 text-center mb-3">
+                            <i class="fa-solid fa-images text-muted me-2"></i>
+                            <span class="small text-muted">Upload more gallery images</span>
+                            <input type="file" name="gallery" class="form-control" accept="image/*" multiple>
+                        </div>
+                        <div class="d-flex gap-2 flex-wrap mt-3">
+                            {% for img in product.gallery %}
+                            <div class="position-relative" style="width: 80px; height: 80px;">
+                                <img src="{{ url_for('static', filename='uploads/' + img.image_url) }}" class="w-100 h-100 object-fit-cover rounded border shadow-sm">
+                            </div>
+                            {% endfor %}
+                        </div>
+                    </div>
+
+                    <div class="col-12">
+                        <label class="form-label small fw-bold text-muted">VIDEO DEMO LINK</label>
+                        <div class="input-group">
+                            <span class="input-group-text bg-light border-0 text-muted px-3"><i class="fa-brands fa-youtube"></i></span>
+                            <input type="url" name="video_url" class="form-control bg-light border-0 px-3 py-2" value="{{ product.video_url or '' }}" placeholder="https://youtube.com/watch?v=...">
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Technical Specifications -->
+            <div class="card border-0 shadow-sm rounded-4 bg-white mb-4">
+                <div class="card-header bg-white py-3 px-4 border-bottom">
+                    <h5 class="mb-0 fw-bold" style="color: var(--primary-blue);">
+                        <i class="fa-solid fa-microchip me-2 text-primary"></i> Technical Details
+                    </h5>
+                </div>
+                <div class="card-body p-4">
+                    <div class="row g-3">
+                        <div class="col-md-6">
+                            <label class="form-label small fw-bold text-muted">MODEL NUMBER</label>
+                            <input type="text" name="model_number" class="form-control bg-light border-0 px-3 py-2" value="{{ product.model_number or '' }}" placeholder="e.g. WH-1000XM4">
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label small fw-bold text-muted">MATERIAL</label>
+                            <input type="text" name="material" class="form-control bg-light border-0 px-3 py-2" value="{{ product.material or '' }}" placeholder="e.g. Leather, Plastic, Cotton">
+                        </div>
+                        <div class="col-12">
+                            <label class="form-label small fw-bold text-muted">SPECIFICATIONS (ONE PER LINE)</label>
+                            <textarea name="specifications" class="form-control bg-light border-0 px-3 py-2" rows="4" placeholder="Battery: 20hrs&#10;Bluetooth: 5.0">{{ product.specifications }}</textarea>
+                        </div>
+                        <div class="col-12">
+                            <label class="form-label small fw-bold text-muted">USAGE INSTRUCTIONS</label>
+                            <textarea name="usage_instructions" class="form-control bg-light border-0 px-3 py-2" rows="4">{{ product.usage_instructions }}</textarea>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Sidebar Actions & Pricing -->
+        <div class="col-lg-4">
+            <div class="sticky-top" style="top: 2rem;">
+                <div class="card border-0 shadow-sm rounded-4 bg-white mb-4">
+                    <div class="card-header bg-white py-3 px-4 border-bottom">
+                        <h5 class="mb-0 fw-bold" style="color: var(--primary-blue);">Pricing & Inventory</h5>
+                    </div>
+                    <div class="card-body p-4">
+                        <div class="mb-4">
+                            <label class="form-label small fw-bold text-muted">LISTING PRICE (₹)</label>
+                            <div class="input-group">
+                                <span class="input-group-text bg-light border-0 text-dark fw-bold px-3">₹</span>
+                                <input type="number" step="0.01" name="price" class="form-control bg-light border-0 px-3 py-2 fw-bold" value="{{ product.price }}" required>
+                            </div>
+                        </div>
+                        <div class="mb-4">
+                            <label class="form-label small fw-bold text-muted">STOCK QUANTITY</label>
+                            <input type="number" name="stock" class="form-control bg-light border-0 px-3 py-2" value="{{ product.stock }}" required>
+                        </div>
+                        <div class="form-check form-switch mb-0">
+                            <input class="form-check-input" type="checkbox" id="is_active" name="is_published" value="true" {% if product.is_published %}checked{% endif %}>
+                            <label class="form-check-label text-muted small" for="is_active">Publish immediately</label>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="d-grid gap-2 mb-4">
+                    <button type="submit" class="btn btn-action-orange text-white py-3 rounded-4 fw-bold shadow-sm">
+                        <i class="fa-solid fa-check-circle me-2"></i> UPDATE LISTING
+                    </button>
+                    <a href="{{ url_for('admin.manage_products') }}" class="btn btn-white border py-3 rounded-4 fw-bold text-muted">
+                        CANCEL CHANGES
+                    </a>
+                </div>
+
+                <div class="card border-0 shadow-sm rounded-4 bg-primary bg-opacity-10">
+                    <div class="card-body p-4">
+                        <h6 class="fw-bold text-primary mb-2"><i class="fa-solid fa-clock-rotate-left me-2"></i> Last Activity</h6>
+                        <p class="small text-muted mb-0">Product created recently.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</form>
+
+<style>
+    .image-upload-wrapper {
+        position: relative;
+        border-style: dashed !important;
+        transition: all 0.3s ease;
+        cursor: pointer;
+    }
+    .image-upload-wrapper:hover {
+        background-color: rgba(255, 153, 0, 0.05) !important;
+        border-color: var(--action-orange) !important;
+    }
+    .image-upload-wrapper input[type="file"] {
+        opacity: 0;
+        position: absolute;
+        width: 100%;
+        height: 100%;
+        top: 0;
+        left: 0;
+        cursor: pointer;
+    }
+    .ls-wide { letter-spacing: 0.1em; }
+    .object-fit-cover { object-fit: cover; }
+</style>
+{% endblock %}

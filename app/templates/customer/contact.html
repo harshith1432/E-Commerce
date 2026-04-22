@@ -1,0 +1,131 @@
+{% extends "base.html" %}
+
+{% block title %}Contact Us | Gravity Store Support{% endblock %}
+
+{% block content %}
+<section class="py-5 bg-white">
+    <div class="container py-lg-5 mt-4">
+        <!-- Header Section -->
+        <div class="text-center mb-5 pb-4">
+            <span class="badge bg-warning-subtle text-dark px-3 py-2 rounded-pill fw-bold text-uppercase mb-3">Support Center</span>
+            <h1 class="display-4 fw-bold mb-3" style="color: var(--primary-blue);">How can we help <span class="text-gradient-blue">You?</span></h1>
+            <p class="text-muted lead mx-auto" style="max-width: 600px;">Our dedicated team is ready to assist you with any inquiries regarding our premium technology collection.</p>
+        </div>
+
+        <div class="row g-5">
+            <!-- Contact info Cards -->
+            <div class="col-lg-5">
+                <div class="row g-4">
+                    <div class="col-12">
+                        <div class="card border-0 bg-light p-4 rounded-4 shadow-sm h-100 transition-all hover-blue-border">
+                            <div class="d-flex align-items-center gap-3 mb-3">
+                                <div class="bg-primary bg-opacity-10 p-3 rounded-circle text-primary">
+                                    <i class="fa-solid fa-location-dot fs-4"></i>
+                                </div>
+                                <h5 class="fw-bold mb-0" style="color: var(--primary-blue);">Corporate Hub</h5>
+                            </div>
+                            <p class="text-muted mb-0">
+                                45-B, Tech Park Avenue, <br>
+                                Whitefield, Bangalore, <br>
+                                Karnataka - 560066, India
+                            </p>
+                        </div>
+                    </div>
+                    <div class="col-12">
+                        <div class="card border-0 bg-light p-4 rounded-4 shadow-sm h-100 transition-all hover-blue-border">
+                            <div class="d-flex align-items-center gap-3 mb-3">
+                                <div class="bg-primary bg-opacity-10 p-3 rounded-circle text-primary">
+                                    <i class="fa-solid fa-headset fs-4"></i>
+                                </div>
+                                <h5 class="fw-bold mb-0" style="color: var(--primary-blue);">Direct Connect</h5>
+                            </div>
+                            <p class="text-muted mb-0">
+                                <span class="fw-bold">Toll Free:</span> 1800-GRAVITY-01 <br>
+                                <span class="fw-bold">Email:</span> support@gravitystore.in
+                            </p>
+                        </div>
+                    </div>
+                    <div class="col-12">
+                        <div class="card border-0 bg-light p-4 rounded-4 shadow-sm h-100 transition-all hover-blue-border">
+                            <div class="d-flex align-items-center gap-3 mb-3">
+                                <div class="bg-primary bg-opacity-10 p-3 rounded-circle text-primary">
+                                    <i class="fa-solid fa-shield-check fs-4"></i>
+                                </div>
+                                <h5 class="fw-bold mb-0" style="color: var(--primary-blue);">Escalations</h5>
+                            </div>
+                            <p class="text-muted mb-0">
+                                Not satisfied with our service? Write to our nodal officer at <br>
+                                <span class="fw-bold">nodal@gravitystore.in</span>
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Contact Form -->
+            <div class="col-lg-7">
+                <div class="card border-0 shadow-lg rounded-4 overflow-hidden border-top border-5 border-warning">
+                    <div class="card-body p-5">
+                        <h3 class="fw-bold mb-4" style="color: var(--primary-blue);">Create a Support Ticket</h3>
+                        <form action="{{ url_for('customer.contact') }}" method="POST">
+                            <div class="row g-4">
+                                <div class="col-md-6">
+                                    <label class="form-label small fw-bold text-uppercase text-muted ls-wide">Full Name</label>
+                                    <input type="text" name="name" class="form-control form-control-lg bg-light border-0 px-4 rounded-pill" placeholder="e.g. Rahul Sharma" required>
+                                </div>
+                                <div class="col-md-6">
+                                    <label class="form-label small fw-bold text-uppercase text-muted ls-wide">Email Address</label>
+                                    <input type="email" name="email" class="form-control form-control-lg bg-light border-0 px-4 rounded-pill" placeholder="rahul@example.com" required>
+                                </div>
+                                <div class="col-12">
+                                    <label class="form-label small fw-bold text-uppercase text-muted ls-wide">Subject Category</label>
+                                    <select name="subject" class="form-select form-select-lg bg-light border-0 px-4 rounded-pill py-3">
+                                        <option value="General Inquiry" selected>General Inquiry</option>
+                                        <option value="Order Status & Tracking">Order Status & Tracking</option>
+                                        <option value="Returns & Warranty">Returns & Warranty</option>
+                                        <option value="Technical Product Query">Technical Product Query</option>
+                                        <option value="Bulk Purchase Inquiry">Bulk Purchase Inquiry</option>
+                                    </select>
+                                </div>
+                                <div class="col-12">
+                                    <label class="form-label small fw-bold text-uppercase text-muted ls-wide">Your Message</label>
+                                    <textarea name="message" class="form-control bg-light border-0 px-4 rounded-4" rows="5" placeholder="Please describe your query in detail..." required></textarea>
+                                </div>
+                                <div class="col-12">
+                                    <button type="submit" class="btn btn-action-orange w-100 py-3 fw-bold mt-2 shadow-sm rounded-pill transition-all">
+                                        SUBMIT TICKET <i class="fa-solid fa-paper-plane ms-2"></i>
+                                    </button>
+                                </div>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Support Ticker -->
+    <div class="container-fluid bg-dark text-white py-3 mt-5 overflow-hidden">
+        <div class="d-flex align-items-center gap-5 ticker-content">
+            <span class="small fw-bold text-uppercase"><i class="fa-solid fa-circle-check text-warning me-2"></i> Dedicated Support</span>
+            <span class="small fw-bold text-uppercase"><i class="fa-solid fa-circle-check text-warning me-2"></i> Real-time tracking</span>
+            <span class="small fw-bold text-uppercase"><i class="fa-solid fa-circle-check text-warning me-2"></i> GST Compliant Invoicing</span>
+            <span class="small fw-bold text-uppercase d-none d-md-inline"><i class="fa-solid fa-circle-check text-warning me-2"></i> Secure Payments</span>
+        </div>
+    </div>
+</section>
+
+<style>
+.text-gradient-blue {
+    background: linear-gradient(45deg, var(--primary-blue), #0056b3);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+.hover-blue-border:hover {
+    border-color: var(--primary-blue) !important;
+    transform: translateX(10px);
+}
+.ls-wide { letter-spacing: 0.05em; }
+.transition-all { transition: all 0.3s ease; }
+</style>
+{% endblock %}

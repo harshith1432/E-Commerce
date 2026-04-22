@@ -1,0 +1,196 @@
+{% extends "base.html" %}
+
+{% block title %}Our Story | Gravity Store{% endblock %}
+
+{% block content %}
+<section class="py-5 bg-white position-relative overflow-hidden">
+    <!-- Background Decor -->
+    <div class="position-absolute top-0 start-0 w-100 h-100 opacity-5 pointer-events-none">
+        <div style="position: absolute; top: -10%; left: -5%; width: 40%; height: 40%; background: radial-gradient(circle, var(--primary-blue) 0%, transparent 70%);"></div>
+        <div style="position: absolute; bottom: -5%; right: -5%; width: 30%; height: 30%; background: radial-gradient(circle, var(--action-orange) 0%, transparent 70%);"></div>
+    </div>
+
+    <div class="container position-relative z-1">
+        <!-- Breadcrumb -->
+        <nav aria-label="breadcrumb" class="mb-5 animate-fade-in">
+            <ol class="breadcrumb mb-0 small text-uppercase fw-bold ls-widest">
+                <li class="breadcrumb-item"><a href="{{ url_for('customer.index') }}" class="text-decoration-none text-muted">Gravity</a></li>
+                <li class="breadcrumb-item active" style="color: var(--primary-blue);" aria-current="page">Our Heritage</li>
+            </ol>
+        </nav>
+
+        <!-- Hero Section -->
+        <div class="row align-items-center mb-5 pb-5">
+            <div class="col-lg-6 mb-5 mb-lg-0">
+                <span class="badge bg-warning-subtle text-dark px-3 py-2 rounded-pill fw-bold text-uppercase mb-4 shadow-sm animate-fade-in-up">Established 2024</span>
+                <h1 class="display-2 fw-bold mb-4 animate-fade-in-up" style="color: var(--primary-blue); line-height: 1.05; letter-spacing: -0.02em;">
+                    Defining the <br>
+                    <span class="text-gradient-blue">Gravity of Tech</span>
+                </h1>
+                <p class="lead text-muted mb-5 pe-lg-5 animate-fade-in-up delay-1" style="font-size: 1.2rem; line-height: 1.8;">
+                    Gravity Store isn't just a marketplace; it's a movement towards intentional technology. In a world of disposable gadgets, we curate lasting legacies of innovation, precision, and minimalist elegance.
+                </p>
+                
+                <div class="row g-4 mb-5 animate-fade-in-up delay-2">
+                    <div class="col-6 col-sm-4">
+                        <div class="border-start border-4 border-warning ps-3 py-1">
+                            <h3 class="fw-bold mb-0 text-dark">50k+</h3>
+                            <span class="small text-uppercase text-muted fw-bold ls-wide">Global Orders</span>
+                        </div>
+                    </div>
+                    <div class="col-6 col-sm-4">
+                        <div class="border-start border-4 border-warning ps-3 py-1">
+                            <h3 class="fw-bold mb-0 text-dark">₹100Cr+</h3>
+                            <span class="small text-uppercase text-muted fw-bold ls-wide">Market Impact</span>
+                        </div>
+                    </div>
+                    <div class="col-6 col-sm-4">
+                        <div class="border-start border-4 border-warning ps-3 py-1">
+                            <h3 class="fw-bold mb-0 text-dark">15+</h3>
+                            <span class="small text-uppercase text-muted fw-bold ls-wide">Tech Hubs</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="d-flex gap-3 animate-fade-in-up delay-3">
+                    <a href="{{ url_for('customer.shop') }}" class="btn btn-action-orange px-5 py-3 rounded-pill fw-bold shadow-lg transform-hover">
+                        EXPLORE COLLECTION <i class="fa-solid fa-arrow-right ms-2"></i>
+                    </a>
+                </div>
+            </div>
+            <div class="col-lg-6">
+                <div class="position-relative ps-lg-5 animate-fade-in-right">
+                    <div class="hero-image-wrapper">
+                        <img src="https://images.unsplash.com/photo-1497366216548-37526070297c?auto=format&fit=crop&q=80&w=1200" alt="Gravity HQ" class="img-fluid rounded-5 shadow-2xl position-relative z-1 border-white border-8">
+                        <div class="experience-badge shadow-xl animate-float">
+                            <div class="h2 fw-bold mb-0">100%</div>
+                            <div class="small fw-bold text-uppercase">Authenticity Guarantee</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Vision Section -->
+        <div class="row g-0 py-5 bg-white rounded-5 shadow-premium border border-white position-relative overflow-hidden mb-5">
+            <div class="col-12 text-center mb-5 mt-4">
+                <span class="small fw-bold text-uppercase text-muted ls-widest">Our Core Pillars</span>
+                <h2 class="display-5 fw-bold mt-2" style="color: var(--primary-blue);">Built on Trust</h2>
+            </div>
+            
+            <div class="col-md-4 p-4 p-lg-5 text-center border-md-end">
+                <div class="pillar-card h-100">
+                    <div class="icon-circle mb-4 mx-auto" style="background: rgba(0, 51, 102, 0.05);">
+                        <i class="fa-solid fa-microchip fa-2x text-primary"></i>
+                    </div>
+                    <h4 class="fw-bold mb-3">Sovereign Hardware</h4>
+                    <p class="text-muted small px-lg-3">We source directly from manufacturer labs, bypassing middlemen to ensure cost efficiency and verified engineering.</p>
+                </div>
+            </div>
+            
+            <div class="col-md-4 p-4 p-lg-5 text-center border-md-end">
+                <div class="pillar-card h-100">
+                    <div class="icon-circle mb-4 mx-auto" style="background: rgba(255, 153, 0, 0.05);">
+                        <i class="fa-solid fa-compass-drafting fa-2x text-warning"></i>
+                    </div>
+                    <h4 class="fw-bold mb-3">Minimalist Precision</h4>
+                    <p class="text-muted small px-lg-3">Every design choice in our collection is intentional. We eliminate noise, leaving only the essential performance you need.</p>
+                </div>
+            </div>
+            
+            <div class="col-md-4 p-4 p-lg-5 text-center">
+                <div class="pillar-card h-100">
+                    <div class="icon-circle mb-4 mx-auto" style="background: rgba(40, 167, 69, 0.05);">
+                        <i class="fa-solid fa-earth-asia fa-2x text-success"></i>
+                    </div>
+                    <h4 class="fw-bold mb-3">Sustainable Future</h4>
+                    <p class="text-muted small px-lg-3">By 2026, 100% of our carbon footprint will be offset through verified reforestation projects across the Indian sub-continent.</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Founder Quote -->
+        <div class="row align-items-center py-5">
+            <div class="col-lg-5 mb-5 mb-lg-0">
+                <div class="position-relative">
+                    <img src="https://images.unsplash.com/photo-1556761175-5973dc0f32e7?auto=format&fit=crop&q=80&w=800" alt="The Vision" class="img-fluid rounded-4 shadow-lg">
+                    <div class="position-absolute bottom-0 start-0 w-100 h-50 bg-gradient-dark rounded-4"></div>
+                </div>
+            </div>
+            <div class="col-lg-7 ps-lg-5">
+                <div class="ps-lg-4">
+                    <i class="fa-solid fa-quote-left display-4 mb-4 text-warning opacity-50"></i>
+                    <h3 class="fw-light italic mb-4 text-dark" style="line-height: 1.6;">
+                        "We didn't start Gravity to compete with giants. We started it to serve the individual who values silence over noise, quality over quantity, and purpose over hype."
+                    </h3>
+                    <div class="d-flex align-items-center gap-3">
+                        <div class="rounded-circle overflow-hidden shadow-sm" style="width: 60px; height: 60px;">
+                            <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&q=80&w=200" alt="Founder" class="img-fluid">
+                        </div>
+                        <div>
+                            <div class="fw-bold h5 mb-0" style="color: var(--primary-blue);">Aryan Sharma</div>
+                            <div class="small text-muted text-uppercase ls-widest">Founder & Chief Architect</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<style>
+.text-gradient-blue {
+    background: linear-gradient(135deg, var(--primary-blue), #0056b3);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+.hero-image-wrapper {
+    position: relative;
+}
+.experience-badge {
+    position: absolute;
+    bottom: -30px;
+    left: -30px;
+    background: var(--primary-blue);
+    color: white;
+    padding: 30px;
+    border-radius: 24px;
+    z-index: 2;
+}
+.icon-circle {
+    width: 80px;
+    height: 80px;
+    border-radius: 24px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+.pillar-card {
+    transition: all 0.4s ease;
+}
+.pillar-card:hover {
+    transform: translateY(-5px);
+}
+.ls-widest { letter-spacing: 0.2em; }
+.ls-wide { letter-spacing: 0.05em; }
+.italic { font-style: italic; }
+.border-8 { border-width: 8px !important; }
+.shadow-2xl { box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25); }
+.shadow-premium { box-shadow: 0 10px 30px rgba(0, 51, 102, 0.08); }
+
+.animate-float {
+    animation: float 6s ease-in-out infinite;
+}
+
+@keyframes float {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-20px); }
+}
+
+@media (min-width: 768px) {
+    .border-md-end {
+        border-right: 1px solid rgba(0,0,0,0.05) !important;
+    }
+}
+</style>
+{% endblock %}

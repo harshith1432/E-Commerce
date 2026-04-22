@@ -1,0 +1,354 @@
+{% extends "base.html" %}
+
+{% block title %}My Account | Gravity Store Elite{% endblock %}
+
+{% block content %}
+<!-- Account Hero Section -->
+<section class="account-hero py-5 position-relative overflow-hidden" style="background: linear-gradient(135deg, var(--primary-blue) 0%, #001f3f 100%);">
+    <div class="circles-bg">
+        <div class="circle circle-1"></div>
+        <div class="circle circle-2"></div>
+    </div>
+    <div class="container position-relative z-index-1 mt-4">
+        <div class="row align-items-center">
+            <div class="col-md-auto text-center text-md-start mb-4 mb-md-0 position-relative">
+                <div class="avatar-container shadow-2xl border-4 border-white-50">
+                    {% if current_user.avatar %}
+                        <img src="{{ url_for('static', filename='uploads/' + current_user.avatar) }}" alt="User Avatar" class="img-fluid w-100 h-100 object-fit-cover rounded-circle">
+                    {% else %}
+                        <div class="avatar-placeholder rounded-circle bg-white text-primary-dark shadow-inset d-flex align-items-center justify-content-center">
+                            <span class="display-3 fw-bold">{{ current_user.name[0].upper() }}</span>
+                        </div>
+                    {% endif %}
+                    <button class="btn btn-warning btn-sm position-absolute bottom-0 end-0 rounded-circle shadow-sm p-2" data-bs-toggle="modal" data-bs-target="#avatarModal">
+                        <i class="fa-solid fa-camera small"></i>
+                    </button>
+                </div>
+            </div>
+            <div class="col-md ms-md-4 text-center text-md-start">
+                <span class="badge bg-warning-subtle text-dark px-3 py-2 rounded-pill fw-bold text-uppercase mb-3 shadow-sm border border-warning-subtle">
+                    <i class="fa-solid fa-crown me-2 text-warning"></i>Gravity Elite Member
+                </span>
+                <h1 class="display-5 fw-bold text-white mb-2">Welcome Back, <span class="text-warning">{{ current_user.name.split()[0] }}</span></h1>
+                <p class="text-white-50 lead mb-0">Total spent: ₹{{ "{:,.2f}".format(current_user.orders | map(attribute='total_price') | sum) }} | Trusted Member since {{ current_user.created_at.strftime('%Y') if current_user.created_at else '2024' }}</p>
+            </div>
+            <div class="col-md-auto text-center text-md-end mt-4 mt-md-0">
+                <div class="p-3 bg-white bg-opacity-10 rounded-4 border border-white-10 backdrop-blur">
+                    <div class="small text-white-50 text-uppercase fw-bold mb-1">Account Security</div>
+                    <div class="d-flex align-items-center gap-2">
+                        <div class="status-indicator bg-success"></div>
+                        <span class="text-white fw-bold">Authenticated Profile</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="container py-5 mt-n5 position-relative z-index-2">
+    <div class="text-center mb-5">
+        <h2 class="fw-bold h4 text-muted text-uppercase ls-wide">Command Center</h2>
+    </div>
+
+    <!-- Account Hub Grid (3xRow) -->
+    <div class="row g-4 justify-content-center">
+        <!-- 1. Orders -->
+        <div class="col-xl-4 col-md-6">
+            <a href="{{ url_for('customer.order_history') }}" class="hub-card p-4 h-100 d-block text-decoration-none group">
+                <div class="hub-icon mb-4"><i class="fa-solid fa-box-archive"></i></div>
+                <h4 class="fw-bold mb-2">Your Orders</h4>
+                <p class="text-muted mb-0">Monitor your premium technology deliveries and view comprehensive order history.</p>
+                <div class="hub-arrow mt-4"><i class="fa-solid fa-arrow-right-long"></i></div>
+            </a>
+        </div>
+
+        <!-- 2. Security -->
+        <div class="col-xl-4 col-md-6">
+            <div class="hub-card p-4 h-100 d-block clickable group" data-bs-toggle="modal" data-bs-target="#editProfileModal">
+                <div class="hub-icon mb-4 icon-blue"><i class="fa-solid fa-user-shield"></i></div>
+                <h4 class="fw-bold mb-2">Login & Security</h4>
+                <h6 class="text-primary-blue small mb-2 fw-bold text-uppercase">Profile Identity</h6>
+                <p class="text-muted mb-0">Manage your verified data, update contact details, and secure your account credentials.</p>
+                <div class="hub-arrow mt-4"><i class="fa-solid fa-arrow-right-long"></i></div>
+            </div>
+        </div>
+
+        <!-- 3. Password -->
+        <div class="col-xl-4 col-md-6">
+            <div class="hub-card p-4 h-100 d-block clickable group" data-bs-toggle="modal" data-bs-target="#changePasswordModal">
+                <div class="hub-icon mb-4 icon-orange"><i class="fa-solid fa-key"></i></div>
+                <h4 class="fw-bold mb-2">Access Control</h4>
+                <h6 class="text-warning small mb-2 fw-bold text-uppercase">Credentials</h6>
+                <p class="text-muted mb-0">Update your security token to maintain the highest level of protection for your elite account.</p>
+                <div class="hub-arrow mt-4"><i class="fa-solid fa-arrow-right-long"></i></div>
+            </div>
+        </div>
+
+        <!-- 4. Shipping -->
+        <div class="col-xl-4 col-md-6">
+            <a href="{{ url_for('customer.shipping') }}" class="hub-card p-4 h-100 d-block text-decoration-none group">
+                <div class="hub-icon mb-4 icon-indigo"><i class="fa-solid fa-truck-fast"></i></div>
+                <h4 class="fw-bold mb-2">Logistics Center</h4>
+                <p class="text-muted mb-0">Exclusive shipping rates, pan-India tracking policies, and premium delivery commitments.</p>
+                <div class="hub-arrow mt-4"><i class="fa-solid fa-arrow-right-long"></i></div>
+            </a>
+        </div>
+
+        <!-- 5. Support -->
+        <div class="col-xl-4 col-md-6">
+            <a href="{{ url_for('customer.contact') }}" class="hub-card p-4 h-100 d-block text-decoration-none group">
+                <div class="hub-icon mb-4 icon-red"><i class="fa-solid fa-headset"></i></div>
+                <h4 class="fw-bold mb-2">Support Concierge</h4>
+                <p class="text-muted mb-0">Direct access to our technology specialists. Priority support for all pending inquiries.</p>
+                <div class="hub-arrow mt-4"><i class="fa-solid fa-arrow-right-long"></i></div>
+            </a>
+        </div>
+
+        <!-- 6. Size Guide -->
+        <div class="col-xl-4 col-md-6">
+            <a href="{{ url_for('customer.size_guide') }}" class="hub-card p-4 h-100 d-block text-decoration-none group">
+                <div class="hub-icon mb-4 icon-teal"><i class="fa-solid fa-ruler-combined"></i></div>
+                <h4 class="fw-bold mb-2">Precision Fitting</h4>
+                <p class="text-muted mb-0">Standardized metrics and dimension guides for all technology and apparel accessories.</p>
+                <div class="hub-arrow mt-4"><i class="fa-solid fa-arrow-right-long"></i></div>
+            </a>
+        </div>
+
+        <!-- 7. Privacy -->
+        <div class="col-xl-4 col-md-6">
+            <a href="{{ url_for('customer.privacy') }}" class="hub-card p-4 h-100 d-block text-decoration-none group">
+                <div class="hub-icon mb-4 icon-purple"><i class="fa-solid fa-hand-holding-heart"></i></div>
+                <h4 class="fw-bold mb-2">Data Integrity</h4>
+                <p class="text-muted mb-0">Comprehensive disclosure on data sovereignty and our commitment to user privacy.</p>
+                <div class="hub-arrow mt-4"><i class="fa-solid fa-arrow-right-long"></i></div>
+            </a>
+        </div>
+
+        <!-- 8. Terms -->
+        <div class="col-xl-4 col-md-6">
+            <a href="{{ url_for('customer.terms') }}" class="hub-card p-4 h-100 d-block text-decoration-none group">
+                <div class="hub-icon mb-4 icon-gray"><i class="fa-solid fa-shield-cat"></i></div>
+                <h4 class="fw-bold mb-2">Legal Paradigm</h4>
+                <p class="text-muted mb-0">Framework governing the Gravity ecosystem and operational standard protocols.</p>
+                <div class="hub-arrow mt-4"><i class="fa-solid fa-arrow-right-long"></i></div>
+            </a>
+        </div>
+
+        <!-- 9. About -->
+        <div class="col-xl-4 col-md-6">
+            <a href="{{ url_for('customer.about') }}" class="hub-card p-4 h-100 d-block text-decoration-none group">
+                <div class="hub-icon mb-4 icon-blue-alt"><i class="fa-solid fa-dna"></i></div>
+                <h4 class="fw-bold mb-2">Our Origins</h4>
+                <p class="text-muted mb-0">Deep dive into the philosophy, heritage, and future vision of Gravity technology.</p>
+                <div class="hub-arrow mt-4"><i class="fa-solid fa-arrow-right-long"></i></div>
+            </a>
+        </div>
+    </div>
+</section>
+
+<!-- Modals -->
+<!-- Avatar Modal -->
+<div class="modal fade" id="avatarModal" tabindex="-1">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content border-0 rounded-4 overflow-hidden shadow-2xl">
+            <div class="modal-header bg-primary-blue text-white py-4 px-4 border-0">
+                <h5 class="modal-title fw-bold">Update Account Avatar</h5>
+                <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+            </div>
+            <form action="{{ url_for('customer.update_avatar') }}" method="POST" enctype="multipart/form-data">
+                <div class="modal-body p-5 text-center">
+                    <div class="upload-area border-2 border-dashed rounded-4 p-4 bg-light position-relative mb-4">
+                        <i class="fa-solid fa-cloud-arrow-up fa-4x text-primary-blue opacity-25 mb-3"></i>
+                        <h6 class="fw-bold">Drag and drop file here</h6>
+                        <p class="text-muted small">or click to browse from system</p>
+                        <input type="file" name="avatar" class="position-absolute h-100 w-100 top-0 start-0 opacity-0 cursor-pointer" accept="image/*" required>
+                    </div>
+                    <div class="alert alert-warning py-2 small mb-0 text-start">
+                        <i class="fa-solid fa-info-circle me-2"></i> Supported: JPG, PNG. Max size: 2MB.
+                    </div>
+                </div>
+                <div class="modal-footer p-4 pt-0 border-0">
+                    <button type="button" class="btn btn-light px-4" data-bs-dismiss="modal">Cancel</button>
+                    <button type="submit" class="btn btn-action-orange px-5 py-2 fw-bold">Synchronize Profile</button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+<!-- Edit Profile Modal -->
+<div class="modal fade" id="editProfileModal" tabindex="-1">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content border-0 rounded-4 overflow-hidden shadow-2xl">
+            <div class="modal-header bg-primary-blue text-white py-4 px-4 border-0">
+                <h5 class="modal-title fw-bold">Update Identity Profile</h5>
+                <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+            </div>
+            <form action="{{ url_for('customer.update_profile') }}" method="POST">
+                <div class="modal-body p-4 p-md-5">
+                    <div class="mb-4">
+                        <label class="form-label text-muted small fw-bold text-uppercase ls-wide">Full Legal Name</label>
+                        <div class="input-group">
+                            <span class="input-group-text bg-light border-0"><i class="fa-solid fa-user text-primary-blue"></i></span>
+                            <input type="text" name="name" class="form-control form-control-lg bg-light border-0 px-3" value="{{ current_user.name }}" required>
+                        </div>
+                    </div>
+                    <div class="mb-4">
+                        <label class="form-label text-muted small fw-bold text-uppercase ls-wide">Verified Email Address</label>
+                        <div class="input-group">
+                            <span class="input-group-text bg-light border-0"><i class="fa-solid fa-envelope text-primary-blue"></i></span>
+                            <input type="email" name="email" class="form-control form-control-lg bg-light border-0 px-3" value="{{ current_user.email }}" required>
+                        </div>
+                    </div>
+                    <p class="text-muted small italic"><i class="fa-solid fa-shield-check me-1"></i> Data is encrypted using AES-256 standard before storage.</p>
+                </div>
+                <div class="modal-footer p-4 pt-0 border-0">
+                    <button type="button" class="btn btn-light px-4" data-bs-dismiss="modal">Discard</button>
+                    <button type="submit" class="btn btn-action-orange px-5 py-2 fw-bold shadow-sm">Commit Changes</button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+<!-- Change Password Modal -->
+<div class="modal fade" id="changePasswordModal" tabindex="-1">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content border-0 rounded-4 overflow-hidden shadow-2xl">
+            <div class="modal-header bg-primary-blue text-white py-4 px-4 border-0">
+                <h5 class="modal-title fw-bold">Update Master Password</h5>
+                <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+            </div>
+            <form action="{{ url_for('customer.update_profile') }}" method="POST">
+                <div class="modal-body p-4 p-md-5">
+                    <input type="hidden" name="name" value="{{ current_user.name }}">
+                    <input type="hidden" name="email" value="{{ current_user.email }}">
+                    
+                    <div class="mb-4">
+                        <label class="form-label text-muted small fw-bold text-uppercase ls-wide">New Secure Token</label>
+                        <div class="input-group shadow-sm rounded-pill overflow-hidden">
+                            <span class="input-group-text bg-white border-0"><i class="fa-solid fa-lock text-primary-blue"></i></span>
+                            <input type="password" name="new_password" class="form-control border-0 py-3" placeholder="Min 6 characters" required minlength="6">
+                        </div>
+                    </div>
+                    <div class="mb-4">
+                        <label class="form-label text-muted small fw-bold text-uppercase ls-wide">Confirm Security Token</label>
+                        <div class="input-group shadow-sm rounded-pill overflow-hidden">
+                            <span class="input-group-text bg-white border-0"><i class="fa-solid fa-shield-check text-primary-blue"></i></span>
+                            <input type="password" name="confirm_password" class="form-control border-0 py-3" placeholder="Re-enter password" required>
+                        </div>
+                    </div>
+                </div>
+                <div class="modal-footer p-4 pt-0 border-0">
+                    <button type="button" class="btn btn-light px-4" data-bs-dismiss="modal">Abort</button>
+                    <button type="submit" class="btn btn-action-orange px-5 py-2 fw-bold shadow-sm">Authorize Update</button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+<style>
+    :root {
+        --hub-shadow: 0 10px 40px -10px rgba(0, 0, 0, 0.08);
+        --primary-dark: #001a33;
+    }
+    .account-hero {
+        padding-top: 5rem;
+        padding-bottom: 7rem;
+    }
+    .circles-bg {
+        position: absolute;
+        top: 0;
+        right: 0;
+        width: 100%;
+        height: 100%;
+        opacity: 0.1;
+    }
+    .circle {
+        position: absolute;
+        border-radius: 50%;
+        background: white;
+    }
+    .circle-1 { width: 400px; height: 400px; top: -100px; right: -100px; }
+    .circle-2 { width: 250px; height: 250px; bottom: -50px; left: -50px; }
+    
+    .avatar-container {
+        width: 140px;
+        height: 140px;
+        display: inline-block;
+        background: rgba(255,255,255,0.1);
+        padding: 5px;
+        border-radius: 50%;
+    }
+    .avatar-placeholder {
+        width: 100%;
+        height: 100%;
+    }
+    .shadow-inset { box-shadow: inset 0 2px 10px rgba(0,0,0,0.1); }
+    .backdrop-blur { backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); }
+    .mt-n5 { margin-top: -4rem !important; }
+    
+    .hub-card {
+        background: white;
+        border-radius: 24px;
+        box-shadow: var(--hub-shadow);
+        border: 1px solid rgba(0,0,0,0.03);
+        transition: all 0.4s cubic-bezier(0.165, 0.84, 0.44, 1);
+        position: relative;
+        overflow: hidden;
+    }
+    .hub-card:hover {
+        transform: translateY(-8px);
+        box-shadow: 0 20px 60px -15px rgba(0, 0, 0, 0.12);
+        border-color: var(--primary-blue);
+    }
+    .hub-icon {
+        width: 60px;
+        height: 60px;
+        background: rgba(0, 51, 102, 0.05);
+        color: var(--primary-blue);
+        border-radius: 16px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 1.5rem;
+        transition: all 0.3s ease;
+    }
+    .hub-card:hover .hub-icon {
+        background: var(--primary-blue);
+        color: white;
+    }
+    .icon-blue { color: #2563eb; background: rgba(37,99,235,0.05); }
+    .icon-orange { color: #ea580c; background: rgba(234,88,12,0.05); }
+    .icon-indigo { color: #4f46e5; background: rgba(79,70,229,0.05); }
+    .icon-red { color: #dc2626; background: rgba(220,38,38,0.05); }
+    .icon-teal { color: #0d9488; background: rgba(13,148,136,0.05); }
+    .icon-purple { color: #9333ea; background: rgba(147,51,234,0.05); }
+    .icon-gray { color: #4b5563; background: rgba(75,85,99,0.05); }
+    .icon-blue-alt { color: #0284c7; background: rgba(2,132,199,0.05); }
+
+    .hub-arrow {
+        font-size: 1.25rem;
+        color: var(--primary-blue);
+        opacity: 0;
+        transform: translateX(-10px);
+        transition: all 0.3s ease;
+    }
+    .hub-card:hover .hub-arrow {
+        opacity: 1;
+        transform: translateX(0);
+    }
+    .status-indicator {
+        width: 10px;
+        height: 10px;
+        border-radius: 50%;
+        box-shadow: 0 0 10px currentColor;
+    }
+    .cursor-pointer { cursor: pointer; }
+    .italic { font-style: italic; }
+    .ls-wide { letter-spacing: 0.1em; }
+    .z-index-1 { z-index: 1; }
+    .z-index-2 { z-index: 2; }
+</style>
+{% endblock %}

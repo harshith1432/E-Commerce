@@ -1,0 +1,60 @@
+{% extends "base.html" %}
+
+{% block title %}Privacy Policy | Gravity Store{% endblock %}
+
+{% block content %}
+<div class="container py-5">
+    <div class="row justify-content-center">
+        <div class="col-lg-10">
+            <div class="card border-0 shadow-premium p-5 rounded-4 animate-fade-in-up">
+                <div class="text-center mb-5">
+                    <h1 class="display-5 fw-bold mb-3" style="color: var(--primary-blue);">Privacy Policy</h1>
+                    <p class="text-muted">Effective Date: April 19, 2026 | Version 2.4</p>
+                    <div style="width: 80px; height: 4px; background: var(--action-orange); margin: 0 auto; border-radius: 2px;"></div>
+                </div>
+
+                <div class="pe-lg-4">
+                    <p class="lead text-muted mb-5">At Gravity Store, we respect your privacy and are committed to protecting your personal data. This privacy policy will inform you as to how we look after your personal data when you visit our website and tell you about your privacy rights.</p>
+
+                    <div class="policy-section mb-5">
+                        <h4 class="fw-bold mb-3" style="color: var(--primary-blue);"><i class="fa-solid fa-database me-2"></i> 1. The Data We Collect</h4>
+                        <p class="text-muted">Personal data, or personal information, means any information about an individual from which that person can be identified. We may collect, use, store and transfer different kinds of personal data about you:</p>
+                        <ul class="text-muted">
+                            <li class="mb-2"><strong>Identity Data:</strong> includes first name, last name, username or similar identifier.</li>
+                            <li class="mb-2"><strong>Contact Data:</strong> includes billing address, delivery address, email address and telephone numbers.</li>
+                            <li class="mb-2"><strong>Financial Data:</strong> stored securely via our PCI-DSS compliant payment gateways.</li>
+                            <li class="mb-2"><strong>Transaction Data:</strong> includes details about payments to and from you and other details of products you have purchased from us.</li>
+                            <li class="mb-2"><strong>Technical Data:</strong> includes internet protocol (IP) address, your login data, browser type and version.</li>
+                        </ul>
+                    </div>
+
+                    <div class="policy-section mb-5">
+                        <h4 class="fw-bold mb-3" style="color: var(--primary-blue);"><i class="fa-solid fa-gears me-2"></i> 2. How We Use Your Data</h4>
+                        <p class="text-muted">We will only use your personal data when the law allows us to. Most commonly, we will use your personal data in the following circumstances:</p>
+                        <ul class="text-muted">
+                            <li class="mb-2">Where we need to perform the contract we are about to enter into or have entered into with you.</li>
+                            <li class="mb-2">Where it is necessary for our legitimate interests and your interests.</li>
+                            <li class="mb-2">Where we need to comply with a legal or regulatory obligation.</li>
+                        </ul>
+                    </div>
+
+                    <div class="policy-section mb-5">
+                        <h4 class="fw-bold mb-3" style="color: var(--primary-blue);"><i class="fa-solid fa-user-shield me-2"></i> 3. Data Security</h4>
+                        <p class="text-muted">We have put in place appropriate security measures to prevent your personal data from being accidentally lost, used or accessed in an unauthorized way, altered or disclosed. In addition, we limit access to your personal data to those employees, agents, contractors and other third parties who have a business need to know.</p>
+                    </div>
+
+                    <div class="policy-section mb-5">
+                        <h4 class="fw-bold mb-3" style="color: var(--primary-blue);"><i class="fa-solid fa-scale-balanced me-2"></i> 4. Your Legal Rights</h4>
+                        <p class="text-muted">Under certain circumstances, you have rights under data protection laws in relation to your personal data, including the right to receive a copy of the personal data we hold about you and the right to make a complaint at any time to the relevant data protection authority.</p>
+                    </div>
+
+                    <div class="bg-light p-4 rounded-4 border-start border-4" style="border-color: var(--primary-blue) !important;">
+                        <h5 class="fw-bold mb-3" style="color: var(--primary-blue);">Questions?</h5>
+                        <p class="text-muted small mb-0">If you have any questions about this privacy policy or our privacy practices, please contact our Data Protection Officer at <a href="mailto:privacy@gravitystore.com" class="fw-bold text-decoration-none" style="color: var(--action-orange);">privacy@gravitystore.com</a> or via our <a href="{{ url_for('customer.contact') }}" class="fw-bold text-decoration-none" style="color: var(--action-orange);">Contact Us</a> page.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

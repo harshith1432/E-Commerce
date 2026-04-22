@@ -1,0 +1,88 @@
+{% extends "base.html" %}
+
+{% block title %}Returns & Exchanges | Gravity Store{% endblock %}
+
+{% block content %}
+<div class="container py-5">
+    <div class="row justify-content-center mt-4">
+        <div class="col-lg-10">
+            <div class="card border-0 shadow-premium p-4 p-md-5 rounded-4 animate-fade-in-up">
+                <div class="text-center mb-5">
+                    <span class="badge bg-warning-subtle text-dark px-3 py-2 rounded-pill fw-bold text-uppercase mb-3 ls-widest">Customer Satisfaction</span>
+                    <h1 class="display-5 fw-bold mb-3" style="color: var(--primary-blue);">Returns & Exchanges</h1>
+                    <p class="text-muted lead">Hassle-free Returns | 30-Day Window | Priority Support</p>
+                    <div style="width: 80px; height: 4px; background: var(--action-orange); margin: 0 auto; border-radius: 2px;"></div>
+                </div>
+
+                <div class="pe-lg-4">
+                    <section class="mb-5 text-center px-lg-5">
+                        <h3 class="fw-bold mb-3" style="color: var(--primary-blue);">Our 30-Day Policy</h3>
+                        <p class="text-muted lead">We want you to love what you bought. If you don't, we offer a straightforward return process. Items must be in their <span class="text-dark fw-bold">original condition</span>, with all premium packaging and accessories intact.</p>
+                    </section>
+
+                    <div class="row g-4 mb-5">
+                        <div class="col-md-4">
+                            <div class="p-4 bg-light border-0 shadow-sm rounded-4 h-100 text-center transition-hover translate-up-hover">
+                                <div class="bg-primary bg-opacity-10 text-primary mx-auto mb-3 d-flex align-items-center justify-content-center rounded-circle shadow-sm" style="width: 70px; height: 70px;">
+                                    <i class="fas fa-file-invoice fa-xl"></i>
+                                </div>
+                                <h5 class="fw-bold" style="color: var(--primary-blue);">1. Request</h5>
+                                <p class="text-muted small mb-0">Log in to your account and initiate a return from the <a href="{{ url_for('customer.order_history') }}" class="text-decoration-none fw-bold">Order History</a> section.</p>
+                            </div>
+                        </div>
+                        <div class="col-md-4">
+                            <div class="p-4 bg-light border-0 shadow-sm rounded-4 h-100 text-center transition-hover translate-up-hover">
+                                <div class="bg-primary bg-opacity-10 text-primary mx-auto mb-3 d-flex align-items-center justify-content-center rounded-circle shadow-sm" style="width: 70px; height: 70px;">
+                                    <i class="fas fa-box-open fa-xl"></i>
+                                </div>
+                                <h5 class="fw-bold" style="color: var(--primary-blue);">2. Pack</h5>
+                                <p class="text-muted small mb-0">Securely pack the items in the original Gravity Store box or similar protective packaging.</p>
+                            </div>
+                        </div>
+                        <div class="col-md-4">
+                            <div class="p-4 bg-light border-0 shadow-sm rounded-4 h-100 text-center transition-hover translate-up-hover">
+                                <div class="bg-primary bg-opacity-10 text-primary mx-auto mb-3 d-flex align-items-center justify-content-center rounded-circle shadow-sm" style="width: 70px; height: 70px;">
+                                    <i class="fas fa-truck-loading fa-xl"></i>
+                                </div>
+                                <h5 class="fw-bold" style="color: var(--primary-blue);">3. Ship</h5>
+                                <p class="text-muted small mb-0">Hand over the package to our pickup partner. We'll handle the logistics from your doorstep.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="row g-4 mb-5">
+                        <div class="col-md-6">
+                            <h4 class="fw-bold mb-3" style="color: var(--primary-blue);"><i class="fa-solid fa-money-bill-transfer me-2"></i> Refund Process</h4>
+                            <p class="text-muted small">Once our quality team inspects the returned item, we will process your refund within 48 hours. The amount will be credited back to your original payment method (Credit Card, UPI, or Bank Account).</p>
+                        </div>
+                        <div class="col-md-6">
+                            <h4 class="fw-bold mb-3" style="color: var(--primary-blue);"><i class="fa-solid fa-arrows-rotate me-2"></i> Exchanges</h4>
+                            <p class="text-muted small">Need a different color or model? The fastest way is to return your original item for a refund and place a new order. This ensures you get the new gear as quickly as possible!</p>
+                        </div>
+                    </div>
+
+                    <div class="bg-light p-4 rounded-4 border-start border-4 border-primary mt-4">
+                        <div class="d-flex gap-3 align-items-center">
+                            <div class="bg-white p-3 rounded-circle shadow-sm">
+                                <i class="fa-solid fa-headset text-primary fs-4"></i>
+                            </div>
+                            <div>
+                                <h5 class="fw-bold mb-1" style="color: var(--primary-blue);">Still have questions?</h5>
+                                <p class="small mb-0 text-muted">Our returns concierge is available to help. Reach out at <a href="mailto:returns@gravitystore.in" class="fw-bold text-decoration-none" style="color: var(--action-orange);">returns@gravitystore.in</a> for immediate assistance.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<style>
+.ls-widest { letter-spacing: 0.15em; }
+.translate-up-hover:hover {
+    transform: translateY(-10px);
+}
+</style>
+{% endblock %}
+

@@ -1,0 +1,126 @@
+{% extends "base.html" %}
+
+{% block title %}Shipping Policy | Gravity Store{% endblock %}
+
+{% block content %}
+<div class="container py-5">
+    <div class="row justify-content-center mt-4">
+        <div class="col-lg-10">
+            <div class="card border-0 shadow-premium p-4 p-md-5 rounded-4 animate-fade-in-up">
+                <div class="text-center mb-5">
+                    <span class="badge bg-warning-subtle text-dark px-3 py-2 rounded-pill fw-bold text-uppercase mb-3 ls-widest">Global Logistics</span>
+                    <h1 class="display-5 fw-bold mb-3" style="color: var(--primary-blue);">Shipping & Delivery</h1>
+                    <p class="text-muted lead">Precision Delivery | Secure Handling | Trusted Partners</p>
+                    <div style="width: 80px; height: 4px; background: var(--action-orange); margin: 0 auto; border-radius: 2px;"></div>
+                </div>
+
+                <div class="row g-4 mb-5">
+                    <div class="col-md-6">
+                        <div class="p-4 bg-light border-0 shadow-sm rounded-4 h-100 transition-hover translate-up-hover">
+                            <div class="d-flex align-items-center mb-3">
+                                <div class="bg-primary bg-opacity-10 text-primary p-3 rounded-4 me-3">
+                                    <i class="fa-solid fa-truck-fast fs-4"></i>
+                                </div>
+                                <h4 class="fw-bold mb-0" style="color: var(--primary-blue);">Standard Ground</h4>
+                            </div>
+                            <p class="text-muted small mb-4">Ideal for non-urgent technical essentials. Handled by our regional logistics network across India.</p>
+                            <ul class="list-unstyled small text-muted mb-0">
+                                <li class="mb-2 d-flex align-items-center"><i class="fa-solid fa-circle-check text-success me-3"></i> 3-5 Business Days</li>
+                                <li class="mb-2 d-flex align-items-center"><i class="fa-solid fa-circle-check text-success me-3"></i> FREE on orders over ₹10,000</li>
+                                <li class="mb-0 d-flex align-items-center"><i class="fa-solid fa-circle-check text-success me-3"></i> ₹99 Flat rate below ₹10,000</li>
+                            </ul>
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="p-4 border-0 shadow-lg rounded-4 h-100 transition-hover translate-up-hover" style="background: linear-gradient(135deg, var(--primary-blue), var(--primary-blue-dark)); color: white;">
+                            <div class="d-flex align-items-center mb-3">
+                                <div class="bg-white text-primary p-3 rounded-4 me-3">
+                                    <i class="fa-solid fa-bolt-lightning fs-4" style="color: var(--primary-blue);"></i>
+                                </div>
+                                <h4 class="fw-bold mb-0 text-white">Express Orbit</h4>
+                            </div>
+                            <p class="text-white text-opacity-75 small mb-4">Next-day delivery for mission-critical gear. Fully tracked and priority handling across metro cities.</p>
+                            <ul class="list-unstyled small text-white text-opacity-75 mb-0">
+                                <li class="mb-2 d-flex align-items-center"><i class="fa-solid fa-circle-check text-white me-3"></i> 1-2 Business Days</li>
+                                <li class="mb-2 d-flex align-items-center"><i class="fa-solid fa-circle-check text-white me-3"></i> Real-time GPS tracking</li>
+                                <li class="mb-0 d-flex align-items-center"><i class="fa-solid fa-circle-check text-white me-3"></i> ₹499 Premium handling</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="pe-lg-4">
+                    <h4 class="fw-bold mb-4" style="color: var(--primary-blue);"><i class="fa-solid fa-clipboard-list me-2"></i> Delivery Guidelines</h4>
+                    
+                    <div class="accordion accordion-flush" id="shippingAccordion">
+                        <div class="accordion-item border-0 mb-3 bg-light rounded-4 overflow-hidden">
+                            <h2 class="accordion-header">
+                                <button class="accordion-button bg-light fw-bold text-dark" type="button" data-bs-toggle="collapse" data-bs-target="#procTime">
+                                    1. Processing Times
+                                </button>
+                            </h2>
+                            <div id="procTime" class="accordion-collapse collapse show" data-bs-parent="#shippingAccordion">
+                                <div class="accordion-body text-muted small">
+                                    All orders are processed within 1 business day (excluding weekends and holidays). You will receive an automated SMS and Email notification when your order has been dispatched from our Bangalore fulfillment center.
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="accordion-item border-0 mb-3 bg-light rounded-4 overflow-hidden">
+                            <h2 class="accordion-header">
+                                <button class="accordion-button collapsed bg-light fw-bold text-dark" type="button" data-bs-toggle="collapse" data-bs-target="#tracking">
+                                    2. Order Tracking
+                                </button>
+                            </h2>
+                            <div id="tracking" class="accordion-collapse collapse" data-bs-parent="#shippingAccordion">
+                                <div class="accordion-body text-muted small">
+                                    When your order has shipped, you will receive an AWB number. Please allow 12-24 hours for the tracking information to reflect on our delivery partner's portal (Delhivery, BlueDart, or Ecom Express).
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="accordion-item border-0 mb-3 bg-light rounded-4 overflow-hidden">
+                            <h2 class="accordion-header">
+                                <button class="accordion-button collapsed bg-light fw-bold text-dark" type="button" data-bs-toggle="collapse" data-bs-target="#intl">
+                                    3. Restricted Pin Codes
+                                </button>
+                            </h2>
+                            <div id="intl" class="accordion-collapse collapse" data-bs-parent="#shippingAccordion">
+                                <div class="accordion-body text-muted small">
+                                    While we aim for pan-India coverage, some remote areas or sensitive zones may experience extended delivery times. We do not currently ship to international locations through this portal.
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="bg-warning bg-opacity-10 p-4 rounded-4 border-start border-4 border-warning mt-5">
+                        <div class="d-flex gap-3">
+                            <i class="fa-solid fa-circle-question text-warning fs-4"></i>
+                            <div>
+                                <h5 class="fw-bold mb-1" style="color: var(--primary-blue);">Need help with logistics?</h5>
+                                <p class="small mb-0 text-muted">If your order is delayed beyond the estimated timeline, please contact our logistics desk at <a href="mailto:logistics@gravitystore.in" class="fw-bold text-decoration-none" style="color: var(--action-orange);">logistics@gravitystore.in</a> or create a <a href="{{ url_for('customer.contact') }}" class="fw-bold text-decoration-none" style="color: var(--action-orange);">support ticket</a>.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<style>
+.ls-widest { letter-spacing: 0.15em; }
+.translate-up-hover:hover {
+    transform: translateY(-10px);
+}
+.accordion-button:not(.collapsed) {
+    background-color: var(--primary-blue);
+    color: white !important;
+    box-shadow: none;
+}
+.accordion-button::after {
+    filter: grayscale(1) invert(1);
+}
+</style>
+{% endblock %}
+

@@ -1,0 +1,196 @@
+{% extends "admin/base_admin.html" %}
+
+{% block title %}Add New Product | Admin Panel{% endblock %}
+
+{% block admin_content %}
+<div class="mb-5 animate__animated animate__fadeIn">
+    <nav aria-label="breadcrumb" class="mb-4">
+        <ol class="breadcrumb small text-uppercase fw-bold ls-wide">
+            <li class="breadcrumb-item"><a href="{{ url_for('admin.dashboard') }}" class="text-decoration-none text-muted">Dashboard</a></li>
+            <li class="breadcrumb-item"><a href="{{ url_for('admin.manage_products') }}" class="text-decoration-none text-muted">Inventory</a></li>
+            <li class="breadcrumb-item active text-primary" aria-current="page">Add Product</li>
+        </ol>
+    </nav>
+    <h1 class="h2 fw-bold" style="color: var(--primary-blue);">Create Listing</h1>
+    <p class="text-muted">Fill out the details below to add a new property to your digital storefront.</p>
+</div>
+
+<form method="POST" enctype="multipart/form-data" class="animate__animated animate__fadeInUp">
+    <div class="row g-4">
+        <!-- Main Form Content -->
+        <div class="col-lg-8">
+            <!-- General Information -->
+            <div class="card border-0 shadow-sm rounded-4 bg-white mb-4">
+                <div class="card-header bg-white py-3 px-4 border-bottom">
+                    <h5 class="mb-0 fw-bold" style="color: var(--primary-blue);">
+                        <i class="fa-solid fa-circle-info me-2 text-primary"></i> General Information
+                    </h5>
+                </div>
+                <div class="card-body p-4">
+                    <div class="row g-3">
+                        <div class="col-12">
+                            <label class="form-label small fw-bold text-muted">PRODUCT TITLE</label>
+                            <input type="text" name="name" class="form-control bg-light border-0 px-3 py-2" placeholder="Enter product name" required>
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label small fw-bold text-muted">CATEGORY</label>
+                            <select name="category" class="form-select bg-light border-0 px-3 py-2" required>
+                                <option value="" selected disabled>Select Category</option>
+                                <option value="Electronics">Electronics</option>
+                                <option value="Fashion">Fashion</option>
+                                <option value="Accessories">Accessories</option>
+                                <option value="Home & Kitchen">Home & Kitchen</option>
+                                <option value="Gadgets">Gadgets</option>
+                            </select>
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label small fw-bold text-muted">BRAND NAME</label>
+                            <input type="text" name="brand" class="form-control bg-light border-0 px-3 py-2" placeholder="e.g. Sony, Apple, Nike">
+                        </div>
+                        <div class="col-12">
+                            <label class="form-label small fw-bold text-muted">PRODUCT DESCRIPTION</label>
+                            <textarea name="description" class="form-control bg-light border-0 px-3 py-2" rows="6" placeholder="Describe the product in detail..." required></textarea>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Media Section -->
+            <div class="card border-0 shadow-sm rounded-4 bg-white mb-4">
+                <div class="card-header bg-white py-3 px-4 border-bottom">
+                    <h5 class="mb-0 fw-bold" style="color: var(--primary-blue);">
+                        <i class="fa-solid fa-film me-2 text-primary"></i> Product Media
+                    </h5>
+                </div>
+                <div class="card-body p-4">
+                    <div class="mb-4">
+                        <label class="form-label small fw-bold text-muted">MAIN PRODUCT IMAGE</label>
+                        <div class="image-upload-wrapper bg-light border-2 border-dashed rounded-4 p-5 text-center">
+                            <i class="fa-solid fa-cloud-arrow-up fa-3x text-muted mb-3"></i>
+                            <p class="small text-muted mb-3">Click to upload or drag and drop main image</p>
+                            <input type="file" name="image" class="form-control" accept="image/*" required>
+                        </div>
+                    </div>
+                    <div class="mb-4">
+                        <label class="form-label small fw-bold text-muted">GALLERY IMAGES (OPTIONAL)</label>
+                        <input type="file" name="gallery" class="form-control bg-light border-0" accept="image/*" multiple>
+                        <p class="small text-muted mt-2"><i class="fa-solid fa-circle-exclamation me-1"></i> You can select multiple images for the product gallery.</p>
+                    </div>
+                    <div class="col-12">
+                        <label class="form-label small fw-bold text-muted">VIDEO DEMO LINK (YOUTUBE/VIMEO)</label>
+                        <div class="input-group">
+                            <span class="input-group-text bg-light border-0 text-muted px-3"><i class="fa-brands fa-youtube"></i></span>
+                            <input type="url" name="video_url" class="form-control bg-light border-0 px-3 py-2" placeholder="https://youtube.com/watch?v=...">
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Technical Specifications -->
+            <div class="card border-0 shadow-sm rounded-4 bg-white mb-4">
+                <div class="card-header bg-white py-3 px-4 border-bottom">
+                    <h5 class="mb-0 fw-bold" style="color: var(--primary-blue);">
+                        <i class="fa-solid fa-microchip me-2 text-primary"></i> Technical Details
+                    </h5>
+                </div>
+                <div class="card-body p-4">
+                    <div class="row g-3">
+                        <div class="col-md-6">
+                            <label class="form-label small fw-bold text-muted">MODEL NUMBER</label>
+                            <input type="text" name="model_number" class="form-control bg-light border-0 px-3 py-2" placeholder="e.g. WH-1000XM4">
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label small fw-bold text-muted">MATERIAL</label>
+                            <input type="text" name="material" class="form-control bg-light border-0 px-3 py-2" placeholder="e.g. Leather, Plastic, Cotton">
+                        </div>
+                        <div class="col-12">
+                            <label class="form-label small fw-bold text-muted">SPECIFICATIONS (ONE PER LINE - e.g. Color: Red)</label>
+                            <textarea name="specifications" class="form-control bg-light border-0 px-3 py-2" rows="4" placeholder="Battery: 20hrs&#10;Bluetooth: 5.0&#10;Weight: 250g"></textarea>
+                        </div>
+                        <div class="col-12">
+                            <label class="form-label small fw-bold text-muted">USAGE INSTRUCTIONS</label>
+                            <textarea name="usage_instructions" class="form-control bg-light border-0 px-3 py-2" rows="4" placeholder="How to use this product..."></textarea>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Sidebar Actions & Pricing -->
+        <div class="col-lg-4">
+            <div class="sticky-top" style="top: 2rem;">
+                <!-- Pricing Card -->
+                <div class="card border-0 shadow-sm rounded-4 bg-white mb-4 overflow-hidden">
+                    <div class="card-header bg-white py-3 px-4 border-bottom">
+                        <h5 class="mb-0 fw-bold" style="color: var(--primary-blue);">Pricing & Inventory</h5>
+                    </div>
+                    <div class="card-body p-4">
+                        <div class="mb-4">
+                            <label class="form-label small fw-bold text-muted">LISTING PRICE (₹)</label>
+                            <div class="input-group">
+                                <span class="input-group-text bg-light border-0 text-dark fw-bold px-3">₹</span>
+                                <input type="number" step="0.01" name="price" class="form-control bg-light border-0 px-3 py-2 fw-bold" placeholder="0.00" required>
+                            </div>
+                        </div>
+                        <div class="mb-4">
+                            <label class="form-label small fw-bold text-muted">STOCK QUANTITY</label>
+                            <input type="number" name="stock" class="form-control bg-light border-0 px-3 py-2" placeholder="0" required>
+                        </div>
+                        <div class="form-check form-switch mb-0">
+                            <input class="form-check-input" type="checkbox" id="is_active" name="is_published" checked value="true">
+                            <label class="form-check-label text-muted small" for="is_active">Publish immediately</label>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Action Buttons -->
+                <div class="d-grid gap-2 mb-4">
+                    <button type="submit" class="btn btn-action-orange text-white py-3 rounded-4 fw-bold shadow-sm">
+                        <i class="fa-solid fa-floppy-disk me-2"></i> PUBLISH PRODUCT
+                    </button>
+                    <button type="submit" name="submit_action" value="draft" class="btn btn-white border py-3 rounded-4 fw-bold text-muted">
+                        SAVE AS DRAFT
+                    </button>
+                    <a href="{{ url_for('admin.manage_products') }}" class="btn btn-link py-2 text-muted text-decoration-none small">
+                        <i class="fa-solid fa-arrow-left me-2"></i> Discard & Return
+                    </a>
+                </div>
+
+                <div class="card border-0 shadow-sm rounded-4 bg-primary bg-opacity-10">
+                    <div class="card-body p-4">
+                        <h6 class="fw-bold text-primary mb-2"><i class="fa-solid fa-lightbulb me-2"></i> Quality Check</h6>
+                        <ul class="small text-muted mb-0 ps-3">
+                            <li>High quality images drive 2x more sales</li>
+                            <li>Detailed descriptions reduce returns by 40%</li>
+                            <li>Include accurate specs for SEO boost</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</form>
+
+<style>
+    .image-upload-wrapper {
+        position: relative;
+        border-style: dashed !important;
+        transition: all 0.3s ease;
+        cursor: pointer;
+    }
+    .image-upload-wrapper:hover {
+        background-color: var(--action-orange-subtle) !important;
+        border-color: var(--action-orange) !important;
+    }
+    .image-upload-wrapper input[type="file"] {
+        opacity: 0;
+        position: absolute;
+        width: 100%;
+        height: 100%;
+        top: 0;
+        left: 0;
+        cursor: pointer;
+    }
+    .ls-wide { letter-spacing: 0.1em; }
+</style>
+{% endblock %}

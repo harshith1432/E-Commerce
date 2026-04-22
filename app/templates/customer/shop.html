@@ -1,0 +1,103 @@
+{% extends "base.html" %}
+
+{% block title %}Explore Collection | Gravity Store{% endblock %}
+
+{% block content %}
+<section class="py-5 bg-light" style="min-height: 80vh;">
+    <div class="container">
+        <!-- Shop Header & Search -->
+        <div class="row mb-5 align-items-center">
+            <div class="col-lg-6 mb-4 mb-lg-0">
+                <nav aria-label="breadcrumb" class="mb-2">
+                    <ol class="breadcrumb mb-0 small text-uppercase fw-bold ls-wide">
+                        <li class="breadcrumb-item"><a href="{{ url_for('customer.index') }}" class="text-decoration-none text-muted">Home</a></li>
+                        <li class="breadcrumb-item active text-primary" aria-current="page">Shop</li>
+                    </ol>
+                </nav>
+                <h1 class="display-5 fw-bold" style="color: var(--primary-blue);">Our Collection</h1>
+                <p class="text-muted mb-0">Discover precision-engineered tech and minimalist essentials.</p>
+            </div>
+            <div class="col-lg-6">
+                <form action="{{ url_for('customer.shop') }}" method="GET" class="d-flex shadow-sm rounded-pill overflow-hidden bg-white p-1">
+                    <input type="text" name="search" class="form-control border-0 bg-transparent px-4 py-2" placeholder="What are you looking for today?" value="{{ request.args.get('search', '') }}">
+                    <button class="btn btn-premium rounded-pill px-4" style="border-radius: 50rem !important;">
+                        <i class="fa-solid fa-magnifying-glass"></i> <span class="d-none d-sm-inline ms-1">Search</span>
+                    </button>
+                </form>
+            </div>
+        </div>
+
+        <!-- Category Filters -->
+        <div class="d-flex flex-wrap gap-2 mb-5">
+            <a href="{{ url_for('customer.shop') }}" 
+               class="btn {% if not request.args.get('category') %}btn-premium{% else %}btn-outline-secondary{% endif %} rounded-pill px-4 py-2 border-0 fw-bold">
+                All
+            </a>
+            {% for cat in categories %}
+            <a href="{{ url_for('customer.shop', category=cat) }}" 
+               class="btn {% if request.args.get('category') == cat %}btn-premium{% else %}btn-outline-secondary{% endif %} rounded-pill px-4 py-2 border-0 fw-bold">
+                {{ cat }}
+            </a>
+            {% endfor %}
+        </div>
+
+        <!-- Product Grid -->
+        <div class="row g-4">
+            {% for product in products %}
+            <div class="col-sm-6 col-md-4 col-lg-3">
+                <div class="card h-100 border-0 shadow-sm rounded-4 overflow-hidden product-card-v2">
+                    <div class="position-relative overflow-hidden">
+                        <div class="product-badge top-0 start-0 m-3 px-2 py-1 bg-white text-dark small fw-bold rounded shadow-sm">
+                            In Stock
+                        </div>
+                        <a href="{{ url_for('customer.product_detail', id=product.id) }}">
+                            {% if product.image %}
+                                <img src="{{ url_for('static', filename='uploads/' + product.image) }}" class="card-img-top p-4 img-zoom" alt="{{ product.name }}" style="height: 250px; object-fit: contain;">
+                            {% else %}
+                                <img src="https://via.placeholder.com/300x400" class="card-img-top p-4 img-zoom" alt="Placeholder" style="height: 250px; object-fit: contain;">
+                            {% endif %}
+                        </a>
+                        <div class="product-action-btns">
+                            <a href="{{ url_for('customer.add_to_cart', id=product.id) }}" class="btn btn-white shadow-sm rounded-circle p-2 mb-2" data-bs-toggle="tooltip" title="Add to Cart">
+                                <i class="fa-solid fa-cart-plus text-primary"></i>
+                            </a>
+                            <button class="btn btn-white shadow-sm rounded-circle p-2" data-bs-toggle="tooltip" title="Quick View">
+                                <i class="fa-solid fa-eye text-muted"></i>
+                            </button>
+                        </div>
+                    </div>
+                    <div class="card-body p-4">
+                        <div class="mb-1 text-muted small text-uppercase fw-bold">{{ product.category or 'Electronics' }}</div>
+                        <h5 class="card-title fw-bold mb-2">
+                            <a href="{{ url_for('customer.product_detail', id=product.id) }}" class="text-decoration-none text-dark hover-blue">{{ product.name }}</a>
+                        </h5>
+                        <p class="card-text text-muted small mb-3">{{ product.description[:60] }}...</p>
+                        <div class="d-flex justify-content-between align-items-center mt-auto pt-3 border-top">
+                            <span class="fs-4 fw-bold" style="color: var(--primary-blue);">₹{{ "{:,.2f}".format(product.price) }}</span>
+                            <div class="text-warning small d-none d-lg-block">
+                                <i class="fa-solid fa-star"></i> 4.8
+                            </div>
+                        </div>
+                        <div class="mt-4">
+                            <a href="{{ url_for('customer.add_to_cart', id=product.id) }}" class="btn btn-premium w-100 py-2 fw-bold">
+                                Add to Cart
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            {% else %}
+            <div class="col-12 text-center py-5">
+                <div class="bg-white p-5 rounded-4 shadow-sm border mx-auto" style="max-width: 500px;">
+                    <i class="fa-solid fa-magnifying-glass fa-3x text-muted mb-3 opacity-50"></i>
+                    <h3 class="fw-bold">No items found</h3>
+                    <p class="text-muted">We couldn't find anything matching "{{ request.args.get('search') }}". Try something else or browse all categories.</p>
+                    <a href="{{ url_for('customer.shop') }}" class="btn btn-outline-primary mt-3 px-4">See All Products</a>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+{% endblock %}
+

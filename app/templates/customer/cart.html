@@ -1,0 +1,151 @@
+{% extends "base.html" %}
+
+{% block title %}Your Cart | Gravity Store{% endblock %}
+
+{% block content %}
+<section class="py-5 bg-light min-vh-100">
+    <div class="container">
+        <!-- Header -->
+        <div class="d-flex align-items-center gap-3 mb-5">
+            <div class="bg-primary bg-opacity-10 p-3 rounded-4 text-primary">
+                <i class="fa-solid fa-cart-shopping fa-2x"></i>
+            </div>
+            <div>
+                <h1 class="h2 fw-bold mb-0" style="color: var(--primary-blue);">Your Shopping Cart</h1>
+                <p class="text-muted mb-0">Review your items and proceed to checkout</p>
+            </div>
+        </div>
+        
+        {% if cart_items %}
+        <div class="row g-4">
+            <!-- Cart Items List -->
+            <div class="col-lg-8">
+                <div class="card border-0 shadow-sm rounded-4 overflow-hidden mb-4">
+                    <div class="table-responsive">
+                        <table class="table table-hover align-middle mb-0">
+                            <thead class="bg-light">
+                                <tr class="text-uppercase small fw-bold text-muted">
+                                    <th class="ps-4 py-3">Product</th>
+                                    <th class="py-3">Price</th>
+                                    <th class="py-3 text-center">Quantity</th>
+                                    <th class="py-3">Total</th>
+                                    <th class="pe-4 py-3"></th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                {% for item in cart_items %}
+                                <tr>
+                                    <td class="ps-4 py-4">
+                                        <div class="d-flex align-items-center">
+                                            <div class="rounded-3 overflow-hidden me-3 border shadow-sm" style="width: 80px; height: 80px; flex-shrink: 0;">
+                                                {% if item.product.image %}
+                                                    <img src="{{ url_for('static', filename='uploads/' + item.product.image) }}" class="w-100 h-100 object-fit-cover" alt="{{ item.product.name }}">
+                                                {% else %}
+                                                    <img src="https://via.placeholder.com/80" class="w-100 h-100" alt="Placeholder">
+                                                {% endif %}
+                                            </div>
+                                            <div>
+                                                <h6 class="mb-1 fw-bold text-dark">{{ item.product.name }}</h6>
+                                                <span class="badge bg-light text-muted fw-normal border">In Stock</span>
+                                            </div>
+                                        </div>
+                                    </td>
+                                    <td class="py-4 fw-semibold text-dark">₹{{ "{:,.2f}".format(item.product.price) }}</td>
+                                    <td class="py-4 text-center">
+                                        <div class="d-inline-flex align-items-center bg-light rounded-pill p-1 border">
+                                            <button class="btn btn-sm btn-light rounded-circle shadow-none" style="width: 32px; height: 32px;"><i class="fa-solid fa-minus x-small"></i></button>
+                                            <span class="px-3 fw-bold">{{ item.quantity }}</span>
+                                            <button class="btn btn-sm btn-light rounded-circle shadow-none" style="width: 32px; height: 32px;"><i class="fa-solid fa-plus x-small"></i></button>
+                                        </div>
+                                    </td>
+                                    <td class="py-4 fw-bold" style="color: var(--primary-blue);">₹{{ "{:,.2f}".format(item.total) }}</td>
+                                    <td class="pe-4 py-4 text-end">
+                                        <a href="{{ url_for('customer.remove_from_cart', id=item.product.id) }}" class="btn btn-outline-danger btn-sm rounded-pill px-3 transition-all">
+                                            <i class="fa-solid fa-trash-can me-1"></i> Remove
+                                        </a>
+                                    </td>
+                                </tr>
+                                {% endfor %}
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+                
+                <div class="d-flex justify-content-between">
+                    <a href="{{ url_for('customer.shop') }}" class="btn btn-light rounded-pill px-4 py-2 fw-bold text-muted border shadow-sm transition-all hover-translate-x">
+                        <i class="fa-solid fa-arrow-left me-2"></i> Continue Shopping
+                    </a>
+                </div>
+            </div>
+            
+            <!-- Summary Sidebar -->
+            <div class="col-lg-4">
+                <div class="card border-0 shadow-sm rounded-4 p-4 sticky-top transition-all" style="top: 100px;">
+                    <h5 class="fw-bold mb-4 d-flex align-items-center justify-content-between" style="color: var(--primary-blue);">
+                        Order Summary
+                        <span class="badge bg-primary rounded-pill small">{{ cart_items|length }} Items</span>
+                    </h5>
+                    
+                    <div class="space-y-3">
+                        <div class="d-flex justify-content-between align-items-center text-muted">
+                            <span>Subtotal</span>
+                            <span class="fw-bold">₹{{ "{:,.2f}".format(total) }}</span>
+                        </div>
+                        <div class="d-flex justify-content-between align-items-center text-muted">
+                            <span>Shipping Weight</span>
+                            <span class="fw-bold">2.4 kg</span>
+                        </div>
+                        <div class="d-flex justify-content-between align-items-center text-success">
+                            <span>Shipping</span>
+                            <span class="fw-bold">FREE</span>
+                        </div>
+                        <div class="pt-3 border-top mt-3">
+                            <div class="d-flex justify-content-between align-items-center mb-4">
+                                <span class="h5 fw-bold mb-0">Total</span>
+                                <span class="h4 fw-bold mb-0" style="color: var(--primary-blue);">₹{{ "{:,.2f}".format(total) }}</span>
+                            </div>
+                        </div>
+                        
+                        <div class="coupon-box mb-4">
+                            <label class="form-label small fw-bold text-muted text-uppercase">Discount Code</label>
+                            <div class="input-group">
+                                <input type="text" class="form-control border-end-0 bg-light rounded-start-pill" placeholder="GRAVITY10">
+                                <button class="btn btn-outline-primary border-start-0 rounded-end-pill px-3" type="button">Apply</button>
+                            </div>
+                        </div>
+
+                        <a href="{{ url_for('customer.checkout') }}" class="btn btn-premium w-100 py-3 rounded-pill fw-bold shadow-sm d-flex align-items-center justify-content-center gap-2">
+                            PROCEED TO CHECKOUT <i class="fa-solid fa-arrow-right"></i>
+                        </a>
+                        
+                        <div class="text-center mt-4">
+                            <img src="https://upload.wikimedia.org/wikipedia/commons/b/b5/PayPal.svg" height="20" class="mx-2 opacity-50 grey-scale">
+                            <img src="https://upload.wikimedia.org/wikipedia/commons/5/5e/Visa_Inc._logo.svg" height="15" class="mx-2 opacity-50 grey-scale">
+                            <img src="https://upload.wikimedia.org/wikipedia/commons/2/2a/Mastercard-logo.svg" height="20" class="mx-2 opacity-50 grey-scale">
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        {% else %}
+        <div class="card border-0 shadow-sm rounded-5 p-5 text-center bg-white">
+            <div class="bg-light d-inline-flex p-4 rounded-circle mb-4 text-muted mx-auto">
+                <i class="fa-solid fa-cart-arrow-down fa-4x"></i>
+            </div>
+            <h2 class="fw-bold" style="color: var(--primary-blue);">Your cart is empty</h2>
+            <p class="text-muted mb-5 mx-auto" style="max-width: 400px;">Looks like you haven't added anything to your cart yet. Explore our latest electronics and find something you love!</p>
+            <a href="{{ url_for('customer.shop') }}" class="btn btn-premium px-5 py-3 rounded-pill fw-bold shadow-lg">
+                <i class="fa-solid fa-shopping-bag me-2"></i> Start Shopping
+            </a>
+        </div>
+        {% endif %}
+    </div>
+</section>
+
+<style>
+    .grey-scale { filter: grayscale(100%); }
+    .x-small { font-size: 0.7rem; }
+    .space-y-3 > * + * { margin-top: 1rem; }
+    .hover-translate-x:hover { transform: translateX(-5px); }
+</style>
+{% endblock %}
