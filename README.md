@@ -122,8 +122,4 @@ Distributed under the MIT License. See `LICENSE` for more information.
 
 ---
 
-## 📧 Contact
 
-Your Name - [@yourhandle](https://twitter.com/yourhandle) - email@example.com
-
-Project Link: [https://github.com/yourusername/gravity-store](https://github.com/yourusername/gravity-store)
